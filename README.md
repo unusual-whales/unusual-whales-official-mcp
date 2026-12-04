@@ -11,7 +11,7 @@ The official [Unusual Whales](https://unusualwhales.com) MCP server. Connect any
 
 ### 1. Get an API Key
 
-Get your key at [unusualwhales.com/settings/api-dashboard](https://unusualwhales.com/settings/api-dashboard).
+Get your key at [unusualwhales.com/dashboard/api](https://unusualwhales.com/dashboard/api).
 
 ### 2. Connect
 
