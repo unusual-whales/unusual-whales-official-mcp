@@ -205,3 +205,56 @@ describe("compileStandalone", () => {
     expect(parsed.error).toBe("timeout")
   })
 })
+
+describe("write catalogs", () => {
+  const writeCatalog: ToolCatalog = {
+    id: "test_write",
+    write: true,
+    summary: "A write tool",
+    commands: [
+      {
+        name: "add",
+        method: "POST",
+        route: "/api/lists/{id}/add",
+        params: z.object({ id: z.string(), items: z.array(z.string()), note: z.string().optional() }),
+      },
+    ],
+  }
+
+  beforeEach(() => {
+    mockRequest.mockClear()
+  })
+
+  it("sends non-path params as a JSON body via POST", async () => {
+    const tool = compileCatalog(writeCatalog)
+    await tool.handler({ command: "add", id: "abc", items: ["x", "y"] })
+
+    expect(mockRequest).toHaveBeenCalledWith(
+      "/api/lists/abc/add",
+      undefined,
+      { method: "POST", body: { items: ["x", "y"] } },
+    )
+  })
+
+  it("is never annotated read-only or idempotent", () => {
+    const tool = compileCatalog(writeCatalog)
+    expect(tool.write).toBe(true)
+    expect(tool.annotations?.readOnlyHint).toBe(false)
+    expect(tool.annotations?.idempotentHint).toBe(false)
+  })
+
+  it("rejects a POST command in a catalog not marked write", () => {
+    expect(() => compileCatalog({ ...writeCatalog, write: undefined })).toThrow(/not marked write/)
+  })
+
+  it("rejects a write catalog annotated read-only", () => {
+    expect(() => compileCatalog({ ...writeCatalog, hints: { readOnlyHint: true } })).toThrow(/read-only/)
+  })
+
+  it("does not call the gateway when validation fails", async () => {
+    const tool = compileCatalog(writeCatalog)
+    const out = await tool.handler({ command: "add", id: "abc" })
+    expect(JSON.stringify(out)).toContain("Validation failed")
+    expect(mockRequest).not.toHaveBeenCalled()
+  })
+})

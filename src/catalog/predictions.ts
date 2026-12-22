@@ -19,6 +19,7 @@ Available commands:
 - positions: Get positions for a given prediction market asset (asset_id required)
 - liquidity: Get liquidity data for a given prediction market asset (asset_id required)
 - user: Get a prediction market user profile (user_id required)
+- ticker: Get the prediction markets (or with view=events, their events) about a stock ticker (ticker required; view, event_types, include_closed, limit, offset optional)
 
 Categories: Crypto, Culture, Finance, Politics, Science, Sports, Technology`,
   commands: [
@@ -76,6 +77,18 @@ Categories: Crypto, Culture, Finance, Politics, Science, Sports, Technology`,
       name: "user",
       route: "/api/predictions/user/{user_id}",
       params: z.object({ user_id: userId }),
+    },
+    {
+      name: "ticker",
+      route: "/api/predictions/ticker/{ticker}",
+      params: z.object({
+        ticker: z.string().min(1).max(10).describe("Stock ticker symbol, case-insensitive (e.g., AAPL)"),
+        view: z.enum(["markets", "events"]).describe("One row per market (default), or one row per event with its number of markets about the ticker").optional(),
+        event_types: z.string().describe("Comma-separated event types: price, market_cap, earnings, product_release, corporate, other").optional(),
+        include_closed: z.boolean().describe("Include closed markets").optional(),
+        limit: z.number().int().min(1).max(500).describe("Maximum number of results (default 50, max 500)").optional(),
+        offset: z.number().int().min(0).describe("Offset for pagination").optional(),
+      }),
     },
   ],
 }

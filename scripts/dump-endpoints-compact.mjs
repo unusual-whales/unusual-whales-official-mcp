@@ -58,12 +58,14 @@ const groups = catalogs.map((c) => {
   return {
     tool_id: c.id,
     premium: c.premium ?? false,
+    write: c.write ?? false,
     commands: c.commands.map((cmd) => {
       const all = paramKeys(cmd.params)
       const required = requiredKeys(cmd.params)
       const optional = all.filter((k) => !required.includes(k))
       return {
         name: cmd.name,
+        method: cmd.method ?? "GET",
         route: cmd.route,
         description: blurbs[cmd.name] ?? null,
         required,

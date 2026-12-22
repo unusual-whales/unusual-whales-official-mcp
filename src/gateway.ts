@@ -165,10 +165,24 @@ function pause(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
+export interface RequestOptions {
+  /** GET by default. */
+  method?: "GET" | "POST"
+  /** JSON body for POST requests. `undefined` fields are left out. */
+  body?: Record<string, unknown>
+}
+
 export async function request<T = unknown>(
   route: string,
   query?: Record<string, string | number | boolean | string[] | undefined>,
+  options: RequestOptions = {},
 ): Promise<GatewayResult<T>> {
+  const method = options.method ?? "GET"
+  const isWrite = method !== "GET"
+  // A write that failed on the wire may still have been applied, so sending it
+  // again could apply it twice. Writes get one attempt.
+  const attempts = isWrite ? 1 : maxAttempts
+
   const token = process.env.UW_API_KEY
   if (!token) return { fault: "UW_API_KEY environment variable is not set" }
 
@@ -197,14 +211,19 @@ export async function request<T = unknown>(
 
   let lastFault: string | null = null
 
-  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+  for (let attempt = 0; attempt < attempts; attempt++) {
     const ac = new AbortController()
     const timer = setTimeout(() => ac.abort(), REQUEST_TIMEOUT)
 
     try {
       const resp = await fetch(target.toString(), {
-        method: "GET",
-        headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+        method,
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/json",
+          ...(isWrite ? { "Content-Type": "application/json" } : {}),
+        },
+        ...(isWrite ? { body: JSON.stringify(options.body ?? {}) } : {}),
         signal: ac.signal,
       })
       clearTimeout(timer)
@@ -234,7 +253,7 @@ export async function request<T = unknown>(
         return { fault: lastFault }
       }
 
-      if (attempt < maxAttempts - 1) {
+      if (attempt < attempts - 1) {
         const delay = Math.pow(2, attempt) * 1000
         emit("warn", "retrying server error", { route, status: resp.status, attempt: attempt + 1, delay })
         await pause(delay)
@@ -246,7 +265,7 @@ export async function request<T = unknown>(
       const e = err instanceof Error ? err : new Error(String(err))
       lastFault = e.name === "AbortError" ? "Request timed out" : `Network error: ${e.message}`
 
-      if (attempt < maxAttempts - 1) {
+      if (attempt < attempts - 1) {
         const delay = Math.pow(2, attempt) * 1000
         emit("warn", "retrying network error", { route, error: e.message, attempt: attempt + 1, delay })
         await pause(delay)
@@ -256,6 +275,9 @@ export async function request<T = unknown>(
     }
   }
 
+  if (isWrite && lastFault) {
+    return { fault: `${lastFault}. The request was not retried and may or may not have been applied — check before sending it again.` }
+  }
   return { fault: lastFault ?? "All retry attempts exhausted" }
 }
 

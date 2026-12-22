@@ -10,6 +10,12 @@ function premiumEnabledForAll(): boolean {
   return typeof v === "string" && TRUTHY.has(v.toLowerCase())
 }
 
+/** Tools that change the user's account stay hidden unless the operator opts in. */
+function writeEnabled(): boolean {
+  const v = process.env.UW_ENABLE_WRITE_TOOLS
+  return typeof v === "string" && TRUTHY.has(v.toLowerCase())
+}
+
 function explicitlyEnabledIds(): Set<string> {
   const raw = process.env.UW_PREMIUM_TOOLS
   if (typeof raw !== "string" || raw.trim() === "") return new Set()
@@ -36,6 +42,7 @@ function filterPremiumCommands(catalog: ToolCatalog): ToolCatalog {
 }
 
 const catalogTools = rawCatalogs
+  .filter((c) => !c.write || writeEnabled())
   .map(filterPremiumCommands)
   .filter((c) => c.commands.length > 0)
   .map(compileCatalog)

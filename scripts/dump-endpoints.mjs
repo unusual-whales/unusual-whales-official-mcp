@@ -32,8 +32,10 @@ const out = {
     id: c.id,
     summary: c.summary,
     premium: c.premium ?? false,
+    write: c.write ?? false,
     commands: c.commands.map((cmd) => ({
       name: cmd.name,
+      method: cmd.method ?? "GET",
       route: cmd.route,
       premium: cmd.premium ?? false,
       params: paramSchema(cmd.params),

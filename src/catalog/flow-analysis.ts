@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { ticker, dateStr, expiry, flowGroup, flowOutput, optionKind } from "../validation.js"
+import { ticker, dateStr, expiry, flowGroup, flowOutput, optionKind, tradeLiquidityFilters, boolFlag } from "../validation.js"
 import type { ToolCatalog } from "../engine.js"
 
 export const flowAnalysisCatalog: ToolCatalog = {
@@ -85,6 +85,7 @@ Lit flow filtering options include: premium range, size range, volume range, and
         min_days_between_expiry_and_earnings: z.number().int().describe("Minimum days between expiry and earnings").optional(),
         max_days_between_expiry_and_earnings: z.number().int().describe("Maximum days between expiry and earnings").optional(),
         unusual: z.boolean().describe("Convenience preset matching the live 'unusual' flow filter").optional(),
+        ...tradeLiquidityFilters,
       }),
       queryRenames: { rule_name: "rule_name[]", issue_types: "issue_types[]" },
     },
@@ -206,6 +207,10 @@ Lit flow filtering options include: premium range, size range, volume range, and
         max_spread: z.string().describe("Maximum bid/ask spread").optional(),
         min_underlying_price: z.string().describe("Minimum underlying price").optional(),
         max_underlying_price: z.string().describe("Maximum underlying price").optional(),
+        order: z.enum(["premium", "size"]).describe("Order by premium or size instead of execution time (newest first when omitted)").optional(),
+        order_direction: z.enum(["asc", "desc"]).describe("Direction of 'order' (default desc, largest first). No effect without 'order'").optional(),
+        query: z.string().describe("Query language expression AND-ed with the other filters; compares fields and calculations, e.g. 'where premium > 100k and strike > spot'").optional(),
+        ...tradeLiquidityFilters,
       }),
       queryRenames: {
         option_contracts: "option_contracts[]",
@@ -244,6 +249,13 @@ Lit flow filtering options include: premium range, size range, volume range, and
         min_leg_count: z.number().int().min(1).describe("Minimum number of legs").optional(),
         max_leg_count: z.number().int().min(1).describe("Maximum number of legs").optional(),
         all_otm: z.boolean().describe("Only strategies where every leg is out-of-the-money").optional(),
+        all_opening_legs: boolFlag.describe("'true' returns only strategies where every leg is opening, 'false' only strategies with at least one leg that is not").optional(),
+        min_profit: z.string().describe("Minimum max_profit in dollars (supports abs()). Unbounded-profit strategies are excluded").optional(),
+        max_profit: z.string().describe("Maximum max_profit in dollars (supports abs()). Unbounded-profit strategies are excluded").optional(),
+        min_loss: z.string().describe("Minimum max_loss in dollars. max_loss is negative, so use 'abs(100000)' for strategies that can lose at least $100,000").optional(),
+        max_loss: z.string().describe("Maximum max_loss in dollars. max_loss is negative, so use 'abs(10000)' for strategies that can lose at most $10,000").optional(),
+        min_capped_pnl: z.string().describe("Minimum absolute dollar amount of the strategy's capped side (max_loss or max_profit, whichever is limited)").optional(),
+        max_capped_pnl: z.string().describe("Maximum absolute dollar amount of the strategy's capped side (max_loss or max_profit, whichever is limited)").optional(),
         issue_types: z.array(z.string()).describe("Filter by underlying issue type(s), e.g. 'Common Stock', 'ETF'").optional(),
         sectors: z.array(z.string()).describe("Filter by underlying sector(s)").optional(),
       }),
