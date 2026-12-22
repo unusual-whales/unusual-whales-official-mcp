@@ -16,7 +16,7 @@ Available commands:
 - cash_flows: Get cash flow data (operating, investing, financing cash flows, capex, dividends, etc.)
 - financial_earnings: Get reported and estimated EPS, earnings surprises`,
   commands: [
-    { name: "fundamental_breakdown", route: "/api/stock/{ticker}/fundamental-breakdown", params: z.object({ ticker }) },
+    { name: "fundamental_breakdown", route: "/api/stock/{ticker}/fundamental-breakdown", params: z.object({ ticker, period: z.enum(["quarter", "annual", "all"]).describe("Which rev_breakdown rows to return (default quarter)").optional() }) },
     { name: "financials", route: "/api/stock/{ticker}/financials", params: z.object({ ticker }) },
     { name: "income_statements", route: "/api/stock/{ticker}/income-statements", params: z.object({ ticker, report_type: reportType }) },
     { name: "balance_sheets", route: "/api/stock/{ticker}/balance-sheets", params: z.object({ ticker, report_type: reportType }) },

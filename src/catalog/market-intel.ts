@@ -23,7 +23,10 @@ Available commands:
 - options_pulse_total: Get market-wide options pulse (date optional)
 - volatility_anomaly_top: Get top volatility anomalies (direction required; date, limit optional)
 - volatility_character_top: Get top volatility character (date, limit, sort, dir optional)
-- vix_term_structure: Get VIX term structure (history_days optional)`,
+- vix_term_structure: Get VIX term structure (history_days optional)
+- option_sentiment_top: Screen the most bullish/bearish tickers by options positioning — VWKS + AVAR score (direction, date, limit optional)
+- daily_report: One-call daily digest — biggest volatility and skew moves over the liquid options universe, top net-premium flow, market tide and the day's catalysts (date, limit optional)
+- risk_free_rates: Newest risk free rates — SPX box rates per expiry implied by put-call parity, plus treasury rates`,
   commands: [
     { name: "market_tide", route: "/api/market/market-tide", params: z.object({ date: dateStr.optional(), otm_only: z.boolean().describe("Only use OTM options").default(false).optional(), interval_5m: z.boolean().describe("Use 5-minute intervals").default(true).optional() }) },
     { name: "sector_tide", route: "/api/market/{sector}/sector-tide", params: z.object({ sector: z.string().describe("Market sector"), date: dateStr.optional() }) },
@@ -41,6 +44,9 @@ Available commands:
     { name: "options_pulse_total", route: "/api/options-pulse/total", params: z.object({ date: dateStr.optional() }) },
     { name: "volatility_anomaly_top", route: "/api/volatility/anomaly/top", params: z.object({ direction: z.string().describe("Sort direction / anomaly direction (required)"), date: dateStr.optional(), limit: z.number().int().min(1).max(500).describe("Maximum number of results").optional() }) },
     { name: "volatility_character_top", route: "/api/volatility/character/top", params: z.object({ date: dateStr.optional(), limit: z.number().int().min(1).max(500).describe("Maximum number of results").optional(), sort: z.string().describe("Column to sort by").optional(), dir: z.string().describe("Sort direction").optional() }) },
+    { name: "option_sentiment_top", route: "/api/volatility/option-sentiment/top", params: z.object({ direction: z.enum(["bullish", "bearish", "neutral"]).describe("Positioning direction to screen for").optional(), date: dateStr.optional(), limit: z.number().int().min(1).max(200).describe("Max rows (default 50, max 200)").optional() }) },
+    { name: "daily_report", route: "/api/market/daily-report", params: z.object({ date: dateStr.optional(), limit: z.number().int().min(1).max(100).describe("Max rows per section (default 25, max 100)").optional() }) },
+    { name: "risk_free_rates", route: "/api/market/risk-free-rates", params: z.object({}) },
     { name: "vix_term_structure", route: "/api/volatility/vix-term-structure", params: z.object({ history_days: z.number().int().describe("Number of days of history to include").optional() }) },
   ],
 }

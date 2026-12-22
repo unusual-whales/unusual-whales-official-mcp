@@ -209,3 +209,59 @@ export const instOwnershipOrderBy = z.enum([
 export const instFilingsOrderBy = z.enum([
   "name", "short_name", "cik",
 ]).describe("Order by field for latest institutional filings")
+
+// ---------------------------------------------------------------------------
+// Shared filter groups
+// ---------------------------------------------------------------------------
+
+/** Build an optional `min_<field>` / `max_<field>` pair. */
+export function minMax(field: string, schema: z.ZodType, label: string): Record<string, z.ZodType> {
+  return {
+    [`min_${field}`]: schema.describe(`Minimum ${label}`).optional(),
+    [`max_${field}`]: schema.describe(`Maximum ${label}`).optional(),
+  }
+}
+
+const ratio = z.number().min(0)
+const contracts = z.number().int().min(0)
+
+/**
+ * Underlying-level liquidity filters shared by the flow alerts, option trades
+ * and contract screener endpoints. Ratios are fractions (0.02 = 2%).
+ */
+export const tickerLiquidityFilters: Record<string, z.ZodType> = {
+  ...minMax("ticker_open_int", contracts, "open interest across every contract on the underlying (calls plus puts)"),
+  ...minMax("ticker_avg_7_day_volume", contracts, "average daily option volume of the underlying over the previous 7 trading days"),
+  ...minMax("ticker_avg_30_day_volume", contracts, "average daily option volume of the underlying over the previous 30 trading days"),
+  ...minMax("volume_ticker_oi_ratio", ratio, "contract volume divided by the underlying's total open interest (0.02 = 2%)"),
+  ...minMax("volume_avg_7_day_volume_ratio", ratio, "contract volume divided by the underlying's 7-day average daily option volume"),
+  ...minMax("volume_avg_30_day_volume_ratio", ratio, "contract volume divided by the underlying's 30-day average daily option volume"),
+  ...minMax("size_avg_7_day_volume_ratio", ratio, "size divided by the underlying's 7-day average daily option volume"),
+  ...minMax("size_avg_30_day_volume_ratio", ratio, "size divided by the underlying's 30-day average daily option volume"),
+}
+
+/** Trade-level extras that only the flow alerts and option trades endpoints accept. */
+export const tradeLiquidityFilters: Record<string, z.ZodType> = {
+  ...tickerLiquidityFilters,
+  ...minMax("size_ticker_oi_ratio", ratio, "size in contracts divided by the underlying's total open interest (0.02 = 2%)"),
+  ...minMax("spread_perc", ratio, "bid-ask spread as a fraction of the midpoint (0.04 = 4%)"),
+}
+
+/** Technical-distance and trailing-return filters for the stock screener. Values are signed fractions (0.05 = 5%). */
+export const stockScreenerTechnicalFilters: Record<string, z.ZodType> = {
+  ...Object.assign({}, ...["1_year", "6_month", "3_month", "1_month", "1_week"].map((p) =>
+    minMax(`pct_price_change_${p}`, z.number(), `price change over ${p.replace("_", " ")} as a decimal fraction (0.5 = +50%, -0.2 = -20%)`))),
+  ...Object.assign({}, ...[
+    "sma_10", "sma_14", "sma_20", "sma_50", "sma_200",
+    "ema_9", "ema_14", "ema_20", "ema_21", "ema_50",
+    "bb_14_2_upper", "bb_14_2_middle", "bb_14_2_lower",
+    "bb_20_2_upper", "bb_20_2_middle", "bb_20_2_lower",
+  ].map((ind) =>
+    minMax(`distance_to_${ind}`, z.number(), `signed fractional distance of price from ${ind}, (price - ${ind}) / ${ind}`))),
+}
+
+/**
+ * A boolean query flag whose `false` value is meaningful. The gateway drops
+ * boolean `false` from the query string, so these are sent as strings.
+ */
+export const boolFlag = z.enum(["true", "false"])

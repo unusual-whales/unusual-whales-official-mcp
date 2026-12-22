@@ -5,7 +5,7 @@
 [![npm](https://img.shields.io/npm/v/@unusualwhales/mcp)](https://www.npmjs.com/package/@unusualwhales/mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-The official [Unusual Whales](https://unusualwhales.com) MCP server. Connect any MCP-compatible client to 200+ market data endpoints covering options flow, dark pool, congressional trading, Greek exposure, volatility, futures, and more.
+The official [Unusual Whales](https://unusualwhales.com) MCP server. Connect any MCP-compatible client to 260+ market data endpoints covering options flow, dark pool, congressional trading, Greek exposure, volatility, futures, and more.
 
 ## Quick Start
 
@@ -160,26 +160,35 @@ Deep dive on NVDA - options, dark pool, insider activity
 
 ## Tools
 
-The server exposes tools across 16 data categories. Your MCP client will call them automatically based on your questions.
+The server exposes tools across 24 data categories. Your MCP client will call them automatically based on your questions.
 
 | Category | Examples |
 |----------|----------|
 | **Stock** | Options chains, Greeks, IV rank, OHLC candles, max pain, OI, volatility, quotes |
-| **Options** | Contract flow, historic prices, intraday data, volume profiles |
+| **Options** | Contract flow, historic prices, intraday data, volume profiles, live pricing of custom and standard structures |
 | **Flow** | Options flow alerts, the full trades tape, multi-leg strategies, net flow by expiry, sector flow |
 | **Dark Pool** | Transactions with NBBO context, price level filtering, volume by price level |
 | **Futures** *(Premium)* | CME contracts, cross-contract flow, time & sales, OHLCV candles, session stats — requires the Advanced tier or `futures` add-on |
 | **Congress** | Congressional trades, late filings, individual member activity |
 | **Politicians** *(Premium)* | Portfolios, recent trades, holdings by ticker — [contact support](mailto:support@unusualwhales.com) to upgrade |
 | **Insider** | Insider transactions, sector flow, ticker flow |
-| **Institutions** | 13F filings, holdings, sector exposure, ownership changes |
-| **Market** | Market tide, sector tide, economic calendar, FDA calendar, correlations |
+| **Politics** *(Premium)* | FEC contributions linked to public companies, lobbying spend, candidates, people around a company — mostly enterprise-only |
+| **Institutions** | 13F filings, holdings, sector exposure, ownership changes, 13F option holders |
+| **Market** | Market tide, sector tide, economic calendar, FDA calendar, correlations, daily report, risk free rates, options positioning sentiment |
 | **Earnings** | Premarket and afterhours schedules, historical earnings |
 | **ETF** | Holdings, exposure, inflows/outflows, sector weights |
 | **Shorts** | Short interest, FTDs, short volume ratio, borrow rates |
 | **Seasonality** | Monthly performers, yearly patterns, historical seasonality |
 | **Screener** | Stock screener, options screener, unusual options activity, analyst ratings |
 | **News** | Market news headlines |
+| **SEC Filings** | EDGAR filings by ticker, form type and date |
+| **Account Option Volumes** | Option volume split by customer, firm and market maker |
+| **FLEX Options** | FLEX contracts, open interest history, market-wide FLEX overview |
+| **Crypto** | Prices, candles, whale trades, plus Solana on-chain tokens, pools, wallets and trades |
+| **Crypto Options** | Deribit BTC/ETH/SOL chains, volatility surface, term structure, volatility indexes |
+| **Portfolio** | Your Trading Journal accounts, holdings, performance, closed trades, edge analysis — needs a connected Trading Journal |
+| **Watchlists** | Your stock and option watchlists |
+| **Write tools** *(opt-in)* | Create watchlists, add/remove tickers, create custom alerts — see [Write tools](#write-tools) |
 
 ### Public Stock Fundamentals and Technicals
 
@@ -299,6 +308,18 @@ All optional. The defaults work for most users.
 | `LOG_LEVEL` | `info` | Logging verbosity (`debug`, `info`, `warn`, `error`) |
 | `UW_ENABLE_PREMIUM_TOOLS` | unset | Set to `1`/`true` to expose every premium tool and command |
 | `UW_PREMIUM_TOOLS` | unset | Comma-separated allowlist of premium tools/commands to expose, e.g. `uw_futures,uw_flow.full_tape` |
+| `UW_ENABLE_WRITE_TOOLS` | unset | Set to `1`/`true` to expose the tools that change your account (`uw_watchlists_manage`, `uw_alerts_manage`) |
+
+## Write tools
+
+By default the server is read-only: every tool only fetches data. Two tools can change your Unusual Whales account, and they stay hidden unless you set `UW_ENABLE_WRITE_TOOLS=1`:
+
+| Tool | Commands |
+|------|----------|
+| `uw_watchlists_manage` | `create_stock_watchlist`, `create_option_watchlist`, `add_tickers`, `remove_tickers` |
+| `uw_alerts_manage` | `create` — a custom alert from a structured `config` or a query language `input` |
+
+They are annotated as non-read-only, so MCP clients that honor annotations ask before calling them. Updating or deleting watchlists and alerts is not exposed. A write that fails is never retried automatically, because it may already have been applied.
 
 ## Endpoint Schema
 

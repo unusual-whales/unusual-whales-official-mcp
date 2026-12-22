@@ -223,3 +223,54 @@ describe("Tool Input Schema", () => {
     }
   })
 })
+
+describe("Write tools", () => {
+  const WRITE_TOOLS = ["uw_watchlists_manage", "uw_alerts_manage"]
+  const original = process.env.UW_ENABLE_WRITE_TOOLS
+
+  afterEach(() => {
+    if (original === undefined) delete process.env.UW_ENABLE_WRITE_TOOLS
+    else process.env.UW_ENABLE_WRITE_TOOLS = original
+    vi.resetModules()
+  })
+
+  it("are hidden by default", () => {
+    const names = allTools.map((t) => t.name)
+    for (const name of WRITE_TOOLS) expect(names).not.toContain(name)
+    expect(allTools.some((t) => t.write)).toBe(false)
+  })
+
+  it("are registered, and not read-only, when UW_ENABLE_WRITE_TOOLS is set", async () => {
+    process.env.UW_ENABLE_WRITE_TOOLS = "1"
+    vi.resetModules()
+    const { allTools: enabled } = await import("../../src/catalog/index.js")
+
+    for (const name of WRITE_TOOLS) {
+      const tool = enabled.find((t) => t.name === name)
+      expect(tool).toBeDefined()
+      expect(tool?.annotations?.readOnlyHint).toBe(false)
+    }
+    // Enabling writes never changes the annotations of the read tools.
+    for (const tool of enabled.filter((t) => !t.write)) {
+      expect(tool.annotations?.readOnlyHint).toBe(true)
+    }
+  })
+
+  it("post the validated params as a JSON body", async () => {
+    process.env.UW_ENABLE_WRITE_TOOLS = "1"
+    vi.resetModules()
+    const { allTools: enabled } = await import("../../src/catalog/index.js")
+    const { request: req } = await import("../../src/gateway.js")
+    const mock = req as ReturnType<typeof vi.fn>
+    mock.mockClear()
+
+    const tool = enabled.find((t) => t.name === "uw_watchlists_manage")
+    await tool?.handler({ command: "add_tickers", id: "3f2b8c1e-6a4d-4e7b-9c1a-2d5e8f0a7b3c", tickers: ["NVDA", "AMD"] })
+
+    expect(mock).toHaveBeenCalledWith(
+      "/api/watchlists/stocks/3f2b8c1e-6a4d-4e7b-9c1a-2d5e8f0a7b3c/add-tickers",
+      undefined,
+      { method: "POST", body: { tickers: ["NVDA", "AMD"] } },
+    )
+  })
+})

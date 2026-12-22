@@ -28,7 +28,10 @@ export const publicDataSpecs: StandaloneSpec[] = [
     summary: `Get filing-based fundamentals for a ticker, including earnings, revenue, cash flow, dividends, EPS, balance sheet trends, and revenue breakdowns by product or geography.
 Use this for company financial statement analysis and medium/long-term fundamental context.`,
     route: "/api/stock/{ticker}/fundamental-breakdown",
-    params: basicTicker,
+    params: z.object({
+      ticker,
+      period: z.enum(["quarter", "annual", "all"]).describe("Which rev_breakdown rows to return (default quarter)").optional(),
+    }),
   },
   {
     id: "get_stock_financials",

@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { ticker, stockScreenerOrderBy, contractScreenerOrderBy } from "../validation.js"
+import { ticker, stockScreenerOrderBy, contractScreenerOrderBy, tickerLiquidityFilters, stockScreenerTechnicalFilters } from "../validation.js"
 import type { ToolCatalog } from "../engine.js"
 
 export const screeningCatalog: ToolCatalog = {
@@ -10,6 +10,7 @@ Available commands:
 - stocks: Screen stocks with various filters
 - option_contracts: Screen option contracts with filters
 - analysts: Screen analyst ratings
+- stocks_dsl: Get the stock screener query language — EBNF grammar, fields, functions, operators, scopes, examples and available watchlist names — for the 'query' param of 'stocks'
 - unusual_activity: Get option contracts flagged as unusual — the API equivalent of the live options flow "unusual" view (all params optional)`,
   commands: [
     {
@@ -82,6 +83,11 @@ Available commands:
         min_stock_volume_vs_avg30_volume: z.number().optional(),
         max_avg30_volume: z.number().optional(),
         date: z.string().optional(),
+        query: z.string().describe("Query language expression combined with the other filters, e.g. 'where price * 0.75 <= week_52_low and marketcap >= 1B'. Call the 'stocks_dsl' command for the grammar, fields and functions").optional(),
+        industry: z.string().describe("Exact company industry label; comma-separate several to match any (e.g., 'Semiconductors')").optional(),
+        limit: z.number().int().min(1).max(500).describe("Maximum rows to return (default 50, max 500)").optional(),
+        offset: z.number().int().min(0).max(500).describe("Zero-based page number; rows skipped = offset x limit").optional(),
+        ...stockScreenerTechnicalFilters,
       }),
       queryRenames: { issue_types: "issue_types[]", sectors: "sectors[]" },
     },
@@ -189,9 +195,14 @@ Available commands:
         min_close: z.number().optional(),
         max_close: z.number().optional(),
         date: z.string().optional(),
+        is_itm: z.boolean().describe("Only contracts currently in the money").optional(),
+        exclude_itm: z.boolean().describe("Exclude contracts that are in or at the money").optional(),
+        close_greater_avg: z.boolean().describe("Only contracts whose last price is above their average price").optional(),
+        ...tickerLiquidityFilters,
       }),
       queryRenames: { sectors: "sectors[]", expiry_dates: "expiry_dates[]", issue_types: "issue_types[]" },
     },
+    { name: "stocks_dsl", route: "/api/screener/stocks/dsl", params: z.object({}) },
     {
       name: "analysts",
       route: "/api/screener/analysts",

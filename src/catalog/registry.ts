@@ -16,7 +16,7 @@ import { derivativesCatalog } from "./derivatives.js"
 import { flowAnalysisCatalog } from "./flow-analysis.js"
 import { marketIntelCatalog } from "./market-intel.js"
 import { darkPoolsCatalog } from "./dark-pools.js"
-import { congressCatalog, politiciansCatalog } from "./governance.js"
+import { congressCatalog, politiciansCatalog, politicsCatalog } from "./governance.js"
 import { unusualTradesCatalog } from "./governance-unusual-trades.js"
 import { privateMarketsCatalog } from "./private-markets.js"
 import { companiesExtrasCatalog } from "./companies-extras.js"
@@ -32,8 +32,11 @@ import { screeningCatalog } from "./screening.js"
 import { shortSellingCatalog } from "./short-selling.js"
 import { seasonalPatternsCatalog } from "./seasonal-patterns.js"
 import { headlinesCatalog } from "./headlines.js"
-import { notificationsCatalog } from "./notifications.js"
-import { digitalAssetsCatalog } from "./digital-assets.js"
+import { notificationsCatalog, alertsManageCatalog } from "./notifications.js"
+import { digitalAssetsCatalog, cryptoOptionsCatalog } from "./digital-assets.js"
+import { accountOptionVolumesCatalog, flexOptionsCatalog } from "./options-extras.js"
+import { portfolioCatalog, watchlistsCatalog, watchlistsManageCatalog } from "./account.js"
+import { secFilingsCatalog } from "./sec-filings.js"
 import { financialsCatalog } from "./financials.js"
 import { indicatorsCatalog } from "./indicators.js"
 import { predictionsCatalog } from "./predictions.js"
@@ -72,6 +75,16 @@ export const rawCatalogs: ToolCatalog[] = [
   predictionsCatalog,
   potusCatalog,
   futuresCatalog,
+  cryptoOptionsCatalog,
+  accountOptionVolumesCatalog,
+  flexOptionsCatalog,
+  secFilingsCatalog,
+  politicsCatalog,
+  portfolioCatalog,
+  watchlistsCatalog,
+  // Write tools — hidden unless UW_ENABLE_WRITE_TOOLS is set.
+  watchlistsManageCatalog,
+  alertsManageCatalog,
 ]
 
 /** Every standalone (non-grouped) tool. */

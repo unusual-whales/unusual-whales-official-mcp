@@ -11,7 +11,9 @@
 //   3. per-endpoint parameter differences (missing / unknown / requiredness)
 //
 // WebSocket channels are listed in the registry and skipped: MCP is
-// request/response, so they cannot be exposed as tools.
+// request/response, so they cannot be exposed as tools. Endpoints are matched
+// on method and route; for POST the JSON body properties count as parameters.
+// PUT and DELETE operations are not exposed and not checked.
 
 import { readFileSync } from "fs"
 import { dirname, join } from "path"
@@ -41,6 +43,13 @@ const UNDOCUMENTED_PARAMS = new Set([
   "/api/short_screener:page",
 ])
 
+// Spec params we deliberately do not expose. Keep this list short and justified.
+const OMITTED_PARAMS = new Set([
+  // Passing `id` turns the create into an overwrite of an existing alert
+  // configuration; the MCP only creates.
+  "POST /api/alerts/configuration:id",
+])
+
 // ---------------------------------------------------------------------------
 // Spec side
 // ---------------------------------------------------------------------------
@@ -67,6 +76,22 @@ const normalizeRoute = (route) => route.replace(/\{[^}]+\}/g, "{}").replace(/\/+
 /** OpenAPI spells array params `foo[]`; our schemas use the bare key. */
 const stripArraySuffix = (name) => (name.endsWith("[]") ? name.slice(0, -2) : name)
 
+/** Top-level JSON body properties, as params. Required = required in every `oneOf` branch. */
+function bodyParams(details, spec) {
+  const content = deref(details.requestBody, spec)?.content ?? {}
+  const schema = deref(Object.values(content)[0]?.schema, spec)
+  if (!schema?.properties) return []
+
+  const required = new Set(schema.required ?? [])
+  const branches = (schema.oneOf ?? []).map((b) => deref(b, spec)?.required ?? [])
+  if (branches.length) {
+    for (const name of branches[0]) {
+      if (branches.every((b) => b.includes(name))) required.add(name)
+    }
+  }
+  return Object.keys(schema.properties).map((name) => ({ name, in: "body", required: required.has(name) }))
+}
+
 function extractSpecEndpoints(spec) {
   const websockets = new Set(WEBSOCKET_ROUTES.map(normalizeRoute))
   const endpoints = new Map()
@@ -83,7 +108,10 @@ function extractSpecEndpoints(spec) {
         .filter((p) => p?.name)
         .map((p) => ({ name: p.name, in: p.in, required: Boolean(p.required) }))
 
-      endpoints.set(key, { path, method: method.toUpperCase(), params })
+      const verb = method.toUpperCase()
+      params.push(...bodyParams(details, spec).filter((p) => !OMITTED_PARAMS.has(`${verb} ${path}:${p.name}`)))
+
+      endpoints.set(`${verb} ${key}`, { path, method: verb, params })
     }
   }
 
@@ -140,7 +168,7 @@ function collectImplemented() {
       })
     }
 
-    return { label: row.label, route: row.route, params }
+    return { label: row.label, route: row.route, method: row.method ?? "GET", params }
   })
 }
 
@@ -155,7 +183,7 @@ function compare(specEndpoints, implemented) {
   const covered = new Set()
 
   for (const impl of implemented) {
-    const key = normalizeRoute(impl.route)
+    const key = `${impl.method} ${normalizeRoute(impl.route)}`
     const spec = specEndpoints.get(key)
 
     if (!spec) {
@@ -214,7 +242,7 @@ function report({ missingEndpoints, unknownEndpoints, paramIssues }) {
   if (unknownEndpoints.length) {
     console.log(`\n❌ Exposed by a tool but absent from the spec (${unknownEndpoints.length}):`)
     for (const e of unknownEndpoints) {
-      console.log(`   ${e.label} -> ${e.route}`)
+      console.log(`   ${e.label} -> ${e.method} ${e.route}`)
     }
   }
 

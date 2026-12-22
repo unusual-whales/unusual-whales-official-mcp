@@ -2,14 +2,16 @@
   "generated_for_version": "1.2.0",
   "base_url": "https://api.unusualwhales.com",
   "auth": "Bearer token via Authorization header. Get one at https://unusualwhales.com/api-tokens",
-  "total_endpoints": 201,
+  "total_endpoints": 270,
   "catalogs": [
     {
       "tool_id": "uw_stock",
       "premium": false,
+      "write": false,
       "commands": [
         {
           "name": "info",
+          "method": "GET",
           "route": "/api/stock/{ticker}/info",
           "description": "Get stock information (ticker required)",
           "required": [
@@ -20,6 +22,7 @@
         },
         {
           "name": "ohlc",
+          "method": "GET",
           "route": "/api/stock/{ticker}/ohlc/{candle_size}",
           "description": "Get OHLC candles (ticker, candle_size required; date, timeframe, end_date, limit optional)",
           "required": [
@@ -30,12 +33,14 @@
             "date",
             "timeframe",
             "end_date",
-            "limit"
+            "limit",
+            "market_time"
           ],
           "premium": false
         },
         {
           "name": "option_chains",
+          "method": "GET",
           "route": "/api/stock/{ticker}/option-chains",
           "description": "Get option chains (ticker required; date, greeks optional)",
           "required": [
@@ -43,12 +48,15 @@
           ],
           "optional": [
             "date",
-            "greeks"
+            "greeks",
+            "limit",
+            "page"
           ],
           "premium": false
         },
         {
           "name": "option_contracts",
+          "method": "GET",
           "route": "/api/stock/{ticker}/option-contracts",
           "description": "Get option contracts (ticker required; expiry, option_type, min_dte, max_dte, filters, limit optional)",
           "required": [
@@ -66,12 +74,18 @@
             "max_dte",
             "option_symbol",
             "limit",
-            "page"
+            "page",
+            "date",
+            "min_expiry",
+            "max_expiry",
+            "order",
+            "direction"
           ],
           "premium": false
         },
         {
           "name": "greeks",
+          "method": "GET",
           "route": "/api/stock/{ticker}/greeks",
           "description": "Get greeks data (ticker, expiry required; date optional)",
           "required": [
@@ -85,6 +99,7 @@
         },
         {
           "name": "greek_exposure",
+          "method": "GET",
           "route": "/api/stock/{ticker}/greek-exposure",
           "description": "Get gamma/delta/vanna exposure (ticker required; date, timeframe optional)",
           "required": [
@@ -98,6 +113,7 @@
         },
         {
           "name": "greek_exposure_by_expiry",
+          "method": "GET",
           "route": "/api/stock/{ticker}/greek-exposure/expiry",
           "description": "Get greek exposure by expiry (ticker required; date optional)",
           "required": [
@@ -110,6 +126,7 @@
         },
         {
           "name": "greek_exposure_by_strike",
+          "method": "GET",
           "route": "/api/stock/{ticker}/greek-exposure/strike",
           "description": "Get greek exposure by strike (ticker required; date optional)",
           "required": [
@@ -122,6 +139,7 @@
         },
         {
           "name": "greek_exposure_by_strike_expiry",
+          "method": "GET",
           "route": "/api/stock/{ticker}/greek-exposure/strike-expiry",
           "description": "Get greek exposure by strike and expiry (ticker, expiry required; date optional)",
           "required": [
@@ -135,18 +153,21 @@
         },
         {
           "name": "gex_levels",
+          "method": "GET",
           "route": "/api/stock/{ticker}/gex-levels",
           "description": "Get GEX (gamma exposure) levels (ticker required; date optional)",
           "required": [
             "ticker"
           ],
           "optional": [
-            "date"
+            "date",
+            "source"
           ],
           "premium": false
         },
         {
           "name": "option_stance",
+          "method": "GET",
           "route": "/api/stock/{ticker}/option-stance",
           "description": "Get option trade-stance ranking (ticker, stance required; limit, type, option_symbol, date optional)",
           "required": [
@@ -163,6 +184,7 @@
         },
         {
           "name": "options_pulse",
+          "method": "GET",
           "route": "/api/stock/{ticker}/options-pulse",
           "description": "Get options pulse for a ticker (ticker required; date optional)",
           "required": [
@@ -175,6 +197,7 @@
         },
         {
           "name": "greek_flow",
+          "method": "GET",
           "route": "/api/stock/{ticker}/greek-flow",
           "description": "Get greek flow (ticker required; date optional)",
           "required": [
@@ -187,6 +210,7 @@
         },
         {
           "name": "greek_flow_by_expiry",
+          "method": "GET",
           "route": "/api/stock/{ticker}/greek-flow/{expiry}",
           "description": "Get greek flow by expiry (ticker, expiry required; date optional)",
           "required": [
@@ -200,6 +224,7 @@
         },
         {
           "name": "iv_rank",
+          "method": "GET",
           "route": "/api/stock/{ticker}/iv-rank",
           "description": "Get IV rank (ticker required; date, timespan optional)",
           "required": [
@@ -213,6 +238,7 @@
         },
         {
           "name": "interpolated_iv",
+          "method": "GET",
           "route": "/api/stock/{ticker}/interpolated-iv",
           "description": "Get interpolated IV (ticker required; date optional)",
           "required": [
@@ -225,6 +251,7 @@
         },
         {
           "name": "max_pain",
+          "method": "GET",
           "route": "/api/stock/{ticker}/max-pain",
           "description": "Get max pain (ticker required; date optional)",
           "required": [
@@ -237,6 +264,7 @@
         },
         {
           "name": "oi_change",
+          "method": "GET",
           "route": "/api/stock/{ticker}/oi-change",
           "description": "Get OI change (ticker required; date, limit, page, order optional)",
           "required": [
@@ -252,6 +280,7 @@
         },
         {
           "name": "oi_per_expiry",
+          "method": "GET",
           "route": "/api/stock/{ticker}/oi-per-expiry",
           "description": "Get OI per expiry (ticker required; date optional)",
           "required": [
@@ -264,6 +293,7 @@
         },
         {
           "name": "oi_per_strike",
+          "method": "GET",
           "route": "/api/stock/{ticker}/oi-per-strike",
           "description": "Get OI per strike (ticker required; date optional)",
           "required": [
@@ -276,6 +306,7 @@
         },
         {
           "name": "options_volume",
+          "method": "GET",
           "route": "/api/stock/{ticker}/options-volume",
           "description": "Get options volume (ticker required; limit optional)",
           "required": [
@@ -288,6 +319,7 @@
         },
         {
           "name": "volume_oi_expiry",
+          "method": "GET",
           "route": "/api/stock/{ticker}/option/volume-oi-expiry",
           "description": "Get volume/OI by expiry (ticker required; date optional)",
           "required": [
@@ -300,6 +332,7 @@
         },
         {
           "name": "atm_chains",
+          "method": "GET",
           "route": "/api/stock/{ticker}/atm-chains",
           "description": "Get ATM chains for given expirations (ticker, expirations required)",
           "required": [
@@ -311,6 +344,7 @@
         },
         {
           "name": "expiry_breakdown",
+          "method": "GET",
           "route": "/api/stock/{ticker}/expiry-breakdown",
           "description": "Get expiry breakdown (ticker required; date optional)",
           "required": [
@@ -323,6 +357,7 @@
         },
         {
           "name": "flow_per_expiry",
+          "method": "GET",
           "route": "/api/stock/{ticker}/flow-per-expiry",
           "description": "Get flow per expiry (ticker required)",
           "required": [
@@ -333,6 +368,7 @@
         },
         {
           "name": "flow_per_strike",
+          "method": "GET",
           "route": "/api/stock/{ticker}/flow-per-strike",
           "description": "Get flow per strike (ticker required; date optional)",
           "required": [
@@ -345,6 +381,7 @@
         },
         {
           "name": "flow_per_strike_intraday",
+          "method": "GET",
           "route": "/api/stock/{ticker}/flow-per-strike-intraday",
           "description": "Get intraday flow per strike (ticker required; date, filter optional)",
           "required": [
@@ -358,6 +395,7 @@
         },
         {
           "name": "flow_recent",
+          "method": "GET",
           "route": "/api/stock/{ticker}/flow-recent",
           "description": "Get recent flow (ticker required; side, min_premium optional)",
           "required": [
@@ -371,6 +409,7 @@
         },
         {
           "name": "net_prem_ticks",
+          "method": "GET",
           "route": "/api/stock/{ticker}/net-prem-ticks",
           "description": "Get net premium ticks (ticker required; date optional)",
           "required": [
@@ -383,6 +422,7 @@
         },
         {
           "name": "nope",
+          "method": "GET",
           "route": "/api/stock/{ticker}/nope",
           "description": "Get NOPE data (ticker required; date optional)",
           "required": [
@@ -395,6 +435,7 @@
         },
         {
           "name": "stock_price_levels",
+          "method": "GET",
           "route": "/api/stock/{ticker}/option/stock-price-levels",
           "description": "Get stock price levels (ticker required; date optional)",
           "required": [
@@ -407,6 +448,7 @@
         },
         {
           "name": "stock_volume_price_levels",
+          "method": "GET",
           "route": "/api/stock/{ticker}/stock-volume-price-levels",
           "description": "Get volume price levels (ticker required; date optional)",
           "required": [
@@ -419,6 +461,7 @@
         },
         {
           "name": "spot_exposures",
+          "method": "GET",
           "route": "/api/stock/{ticker}/spot-exposures",
           "description": "Get spot exposures (ticker required; date optional)",
           "required": [
@@ -431,13 +474,14 @@
         },
         {
           "name": "spot_exposures_by_expiry_strike",
+          "method": "GET",
           "route": "/api/stock/{ticker}/spot-exposures/expiry-strike",
           "description": "Get spot exposures by expiry/strike (ticker, expirations required; date, filters optional)",
           "required": [
-            "ticker",
-            "expirations"
+            "ticker"
           ],
           "optional": [
+            "expirations",
             "date",
             "limit",
             "page",
@@ -450,6 +494,7 @@
         },
         {
           "name": "spot_exposures_by_strike",
+          "method": "GET",
           "route": "/api/stock/{ticker}/spot-exposures/strike",
           "description": "Get spot exposures by strike (ticker required; date, filters optional)",
           "required": [
@@ -466,13 +511,14 @@
         },
         {
           "name": "spot_exposures_expiry_strike",
+          "method": "GET",
           "route": "/api/stock/{ticker}/spot-exposures/expiry-strike",
           "description": "Get spot exposures for specific expiry (ticker, expirations required; date, strike filters optional)",
           "required": [
-            "ticker",
-            "expirations"
+            "ticker"
           ],
           "optional": [
+            "expirations",
             "date",
             "limit",
             "page",
@@ -485,6 +531,7 @@
         },
         {
           "name": "spot_exposures_by_expiry",
+          "method": "GET",
           "route": "/api/stock/{ticker}/spot-exposures/{expiry}/strike",
           "description": "DEPRECATED — Get spot GEX exposures by strike for a single expiry (ticker, expiry required; date, min_strike, max_strike optional)",
           "required": [
@@ -500,6 +547,7 @@
         },
         {
           "name": "historical_risk_reversal_skew",
+          "method": "GET",
           "route": "/api/stock/{ticker}/historical-risk-reversal-skew",
           "description": "Get risk reversal skew (ticker, expiry, delta required; date, timeframe optional)",
           "required": [
@@ -515,6 +563,7 @@
         },
         {
           "name": "volatility_realized",
+          "method": "GET",
           "route": "/api/stock/{ticker}/volatility/realized",
           "description": "Get realized volatility (ticker required; date, timeframe optional)",
           "required": [
@@ -522,12 +571,14 @@
           ],
           "optional": [
             "date",
-            "timeframe"
+            "timeframe",
+            "days"
           ],
           "premium": false
         },
         {
           "name": "volatility_stats",
+          "method": "GET",
           "route": "/api/stock/{ticker}/volatility/stats",
           "description": "Get volatility stats (ticker required; date optional)",
           "required": [
@@ -540,6 +591,7 @@
         },
         {
           "name": "volatility_term_structure",
+          "method": "GET",
           "route": "/api/stock/{ticker}/volatility/term-structure",
           "description": "Get term structure (ticker required; date optional)",
           "required": [
@@ -552,6 +604,7 @@
         },
         {
           "name": "volatility_anomaly",
+          "method": "GET",
           "route": "/api/stock/{ticker}/volatility/anomaly",
           "description": "Get volatility anomaly score (ticker required; date optional)",
           "required": [
@@ -564,6 +617,7 @@
         },
         {
           "name": "volatility_character",
+          "method": "GET",
           "route": "/api/stock/{ticker}/volatility/character",
           "description": "Get volatility character (ticker required; date optional)",
           "required": [
@@ -576,8 +630,37 @@
         },
         {
           "name": "volatility_variance_risk_premium",
+          "method": "GET",
           "route": "/api/stock/{ticker}/volatility/variance-risk-premium",
           "description": "Get variance risk premium (ticker required; date optional)",
+          "required": [
+            "ticker"
+          ],
+          "optional": [
+            "date",
+            "days"
+          ],
+          "premium": false
+        },
+        {
+          "name": "volatility_context",
+          "method": "GET",
+          "route": "/api/stock/{ticker}/volatility/context",
+          "description": "Get one-call volatility context — 30-day IV with rank/percentile, realized vol, term structure regime, 25-delta skew, implied move and earnings timing, VIX conditions (ticker required; date, expiry optional)",
+          "required": [
+            "ticker"
+          ],
+          "optional": [
+            "date",
+            "expiry"
+          ],
+          "premium": false
+        },
+        {
+          "name": "volatility_option_sentiment",
+          "method": "GET",
+          "route": "/api/stock/{ticker}/volatility/option-sentiment",
+          "description": "Get options positioning sentiment and recent history — VWKS + AVAR blended into a bullish/bearish score (ticker required; date optional)",
           "required": [
             "ticker"
           ],
@@ -587,7 +670,92 @@
           "premium": false
         },
         {
+          "name": "volatility_realized_windows",
+          "method": "GET",
+          "route": "/api/stock/{ticker}/volatility/realized/windows",
+          "description": "Get every realized volatility horizon over a calendar lookback (ticker required; date, history_days optional)",
+          "required": [
+            "ticker"
+          ],
+          "optional": [
+            "date",
+            "history_days"
+          ],
+          "premium": false
+        },
+        {
+          "name": "volatility_variance_risk_premium_windows",
+          "method": "GET",
+          "route": "/api/stock/{ticker}/volatility/variance-risk-premium/windows",
+          "description": "Get every variance risk premium horizon over a calendar lookback (ticker required; date, history_days optional)",
+          "required": [
+            "ticker"
+          ],
+          "optional": [
+            "date",
+            "history_days"
+          ],
+          "premium": false
+        },
+        {
+          "name": "volatility_term_structure_distribution",
+          "method": "GET",
+          "route": "/api/stock/{ticker}/volatility/term-structure/distribution",
+          "description": "Get per-expiry ATM IV range over the trailing year — min, quartiles, max, current value and percentile (ticker required; date optional)",
+          "required": [
+            "ticker"
+          ],
+          "optional": [
+            "date"
+          ],
+          "premium": false
+        },
+        {
+          "name": "interpolated_iv_distribution",
+          "method": "GET",
+          "route": "/api/stock/{ticker}/interpolated-iv/distribution",
+          "description": "Get per-maturity (7/30/60/90/180/365d) interpolated IV range over the trailing year (ticker required; date optional)",
+          "required": [
+            "ticker"
+          ],
+          "optional": [
+            "date"
+          ],
+          "premium": false
+        },
+        {
+          "name": "option_structure",
+          "method": "GET",
+          "route": "/api/stock/{ticker}/option-structures/{structure}",
+          "description": "Pick the legs of a standard structure from the chain by DTE and delta and get its live price and greeks, e.g. a 20-delta iron condor at 45 DTE (ticker, structure required; dte, far_dte, delta, wing_delta, wing_width, side optional)",
+          "required": [
+            "ticker",
+            "structure"
+          ],
+          "optional": [
+            "dte",
+            "far_dte",
+            "delta",
+            "wing_delta",
+            "wing_width",
+            "side"
+          ],
+          "premium": false
+        },
+        {
+          "name": "unusualness",
+          "method": "GET",
+          "route": "/api/stock/{ticker}/unusualness",
+          "description": "Get how unusual today's stock and option volume is vs the ticker's own trailing ~90 trading days, as percentile and decile (ticker required)",
+          "required": [
+            "ticker"
+          ],
+          "optional": [],
+          "premium": false
+        },
+        {
           "name": "stock_state",
+          "method": "GET",
           "route": "/api/stock/{ticker}/stock-state",
           "description": "Get stock state (ticker required)",
           "required": [
@@ -598,6 +766,7 @@
         },
         {
           "name": "quote",
+          "method": "GET",
           "route": "/api/stock/{ticker}/quote",
           "description": "Get the latest trade, NBBO and per-session quote change statistics (ticker required)",
           "required": [
@@ -608,6 +777,7 @@
         },
         {
           "name": "insider_buy_sells",
+          "method": "GET",
           "route": "/api/stock/{ticker}/insider-buy-sells",
           "description": "Get insider buy/sells for stock (ticker required; limit optional)",
           "required": [
@@ -618,6 +788,7 @@
         },
         {
           "name": "ownership",
+          "method": "GET",
           "route": "/api/stock/{ticker}/ownership",
           "description": "PREMIUM — Get ownership data (ticker required; limit optional). Requires premium API plan, contact support@unusualwhales.com to upgrade",
           "required": [
@@ -630,6 +801,7 @@
         },
         {
           "name": "tickers_by_sector",
+          "method": "GET",
           "route": "/api/stock/{sector}/tickers",
           "description": "Get tickers in sector (sector required)",
           "required": [
@@ -640,6 +812,7 @@
         },
         {
           "name": "ticker_exchanges",
+          "method": "GET",
           "route": "/api/stock-directory/ticker-exchanges",
           "description": "Get mapping of all tickers to their exchanges (no params required)",
           "required": [],
@@ -648,6 +821,7 @@
         },
         {
           "name": "flow_alerts",
+          "method": "GET",
           "route": "/api/stock/{ticker}/flow-alerts",
           "description": "Get flow alerts for a specific ticker (ticker required; limit, is_ask_side, is_bid_side optional)",
           "required": [
@@ -662,12 +836,15 @@
         },
         {
           "name": "fundamental_breakdown",
+          "method": "GET",
           "route": "/api/stock/{ticker}/fundamental-breakdown",
           "description": "Get fundamental financial data including EPS, revenue, dividends, share counts, and revenue breakdowns (ticker required)",
           "required": [
             "ticker"
           ],
-          "optional": [],
+          "optional": [
+            "period"
+          ],
           "premium": false
         }
       ]
@@ -675,9 +852,11 @@
     {
       "tool_id": "uw_options",
       "premium": false,
+      "write": false,
       "commands": [
         {
           "name": "flow",
+          "method": "GET",
           "route": "/api/option-contract/{id}/flow",
           "description": "Get option contract flow (id required; side, min_premium, limit, date optional)",
           "required": [
@@ -693,6 +872,7 @@
         },
         {
           "name": "historic",
+          "method": "GET",
           "route": "/api/option-contract/{id}/historic",
           "description": "Get historic option contract data (id required; limit optional)",
           "required": [
@@ -705,6 +885,7 @@
         },
         {
           "name": "intraday",
+          "method": "GET",
           "route": "/api/option-contract/{id}/intraday",
           "description": "Get intraday option contract data (id required; date optional)",
           "required": [
@@ -716,7 +897,19 @@
           "premium": false
         },
         {
+          "name": "structure_price",
+          "method": "GET",
+          "route": "/api/option-structures/price",
+          "description": "Get the live price and greeks of one unit of a custom structure of up to 8 legs, e.g. a vertical or ratio spread (legs required)",
+          "required": [
+            "legs"
+          ],
+          "optional": [],
+          "premium": false
+        },
+        {
           "name": "volume_profile",
+          "method": "GET",
           "route": "/api/option-contract/{id}/volume-profile",
           "description": "Get volume profile for option contract (id required; date optional)",
           "required": [
@@ -732,9 +925,11 @@
     {
       "tool_id": "uw_flow",
       "premium": false,
+      "write": false,
       "commands": [
         {
           "name": "flow_alerts",
+          "method": "GET",
           "route": "/api/option-trades/flow-alerts",
           "description": "Get flow alerts with extensive filtering options",
           "required": [],
@@ -792,12 +987,33 @@
             "older_than",
             "min_days_between_expiry_and_earnings",
             "max_days_between_expiry_and_earnings",
-            "unusual"
+            "unusual",
+            "min_ticker_open_int",
+            "max_ticker_open_int",
+            "min_ticker_avg_7_day_volume",
+            "max_ticker_avg_7_day_volume",
+            "min_ticker_avg_30_day_volume",
+            "max_ticker_avg_30_day_volume",
+            "min_volume_ticker_oi_ratio",
+            "max_volume_ticker_oi_ratio",
+            "min_volume_avg_7_day_volume_ratio",
+            "max_volume_avg_7_day_volume_ratio",
+            "min_volume_avg_30_day_volume_ratio",
+            "max_volume_avg_30_day_volume_ratio",
+            "min_size_avg_7_day_volume_ratio",
+            "max_size_avg_7_day_volume_ratio",
+            "min_size_avg_30_day_volume_ratio",
+            "max_size_avg_30_day_volume_ratio",
+            "min_size_ticker_oi_ratio",
+            "max_size_ticker_oi_ratio",
+            "min_spread_perc",
+            "max_spread_perc"
           ],
           "premium": false
         },
         {
           "name": "flow_alert",
+          "method": "GET",
           "route": "/api/option-trades/flow-alerts/{id}",
           "description": "Get a single flow alert by ID with all constituent trades (id required; older_than optional). For multi-leg alerts returns all related legs; for RepeatedHits returns all transactions.",
           "required": [
@@ -810,6 +1026,7 @@
         },
         {
           "name": "full_tape",
+          "method": "GET",
           "route": "/api/option-trades/full-tape/{date}",
           "description": "Get full options tape for a date (date required)",
           "required": [
@@ -820,6 +1037,7 @@
         },
         {
           "name": "net_flow_expiry",
+          "method": "GET",
           "route": "/api/net-flow/expiry",
           "description": "Get net flow by expiry date (date optional)",
           "required": [],
@@ -833,6 +1051,7 @@
         },
         {
           "name": "group_greek_flow",
+          "method": "GET",
           "route": "/api/group-flow/{flow_group}/greek-flow",
           "description": "Get greek flow (delta & vega) for a flow group (flow_group required; date optional)",
           "required": [
@@ -845,6 +1064,7 @@
         },
         {
           "name": "group_greek_flow_expiry",
+          "method": "GET",
           "route": "/api/group-flow/{flow_group}/greek-flow/{expiry}",
           "description": "Get greek flow by expiry for a flow group (flow_group, expiry required; date optional)",
           "required": [
@@ -858,6 +1078,7 @@
         },
         {
           "name": "lit_flow_recent",
+          "method": "GET",
           "route": "/api/lit-flow/recent",
           "description": "Get recent lit exchange trades across the market",
           "required": [],
@@ -875,6 +1096,7 @@
         },
         {
           "name": "lit_flow_ticker",
+          "method": "GET",
           "route": "/api/lit-flow/{ticker}",
           "description": "Get lit exchange trades for a specific ticker (ticker required)",
           "required": [
@@ -896,6 +1118,7 @@
         },
         {
           "name": "exchange_breakdown",
+          "method": "GET",
           "route": "/api/option-trades/exchange-breakdown/{date}",
           "description": "Get exchange & trade-code breakdown for a date (date required; ticker, by_trade_code, min_premium, limit, page, order optional)",
           "required": [
@@ -913,6 +1136,7 @@
         },
         {
           "name": "optionable_tickers",
+          "method": "GET",
           "route": "/api/option-trades/optionable-tickers",
           "description": "Get the list of optionable tickers (ticker optional)",
           "required": [],
@@ -923,6 +1147,7 @@
         },
         {
           "name": "option_trades",
+          "method": "GET",
           "route": "/api/option-trades",
           "description": "Filter the full option trades tape — same data and filters as the live options flow page (all params optional)",
           "required": [],
@@ -1002,12 +1227,36 @@
             "min_spread",
             "max_spread",
             "min_underlying_price",
-            "max_underlying_price"
+            "max_underlying_price",
+            "order",
+            "order_direction",
+            "query",
+            "min_ticker_open_int",
+            "max_ticker_open_int",
+            "min_ticker_avg_7_day_volume",
+            "max_ticker_avg_7_day_volume",
+            "min_ticker_avg_30_day_volume",
+            "max_ticker_avg_30_day_volume",
+            "min_volume_ticker_oi_ratio",
+            "max_volume_ticker_oi_ratio",
+            "min_volume_avg_7_day_volume_ratio",
+            "max_volume_avg_7_day_volume_ratio",
+            "min_volume_avg_30_day_volume_ratio",
+            "max_volume_avg_30_day_volume_ratio",
+            "min_size_avg_7_day_volume_ratio",
+            "max_size_avg_7_day_volume_ratio",
+            "min_size_avg_30_day_volume_ratio",
+            "max_size_avg_30_day_volume_ratio",
+            "min_size_ticker_oi_ratio",
+            "max_size_ticker_oi_ratio",
+            "min_spread_perc",
+            "max_spread_perc"
           ],
           "premium": false
         },
         {
           "name": "multi_leg_trades",
+          "method": "GET",
           "route": "/api/option-trades/multi-leg",
           "description": "Get detected multi-leg strategies (verticals, condors, butterflies, calendars, diagonals) with net price, premium and greeks (all params optional)",
           "required": [],
@@ -1030,6 +1279,13 @@
             "min_leg_count",
             "max_leg_count",
             "all_otm",
+            "all_opening_legs",
+            "min_profit",
+            "max_profit",
+            "min_loss",
+            "max_loss",
+            "min_capped_pnl",
+            "max_capped_pnl",
             "issue_types",
             "sectors"
           ],
@@ -1037,6 +1293,7 @@
         },
         {
           "name": "multi_leg_legs",
+          "method": "GET",
           "route": "/api/option-trades/multi-leg/{id}/legs",
           "description": "Get the individual legs of one multi-leg strategy (id required)",
           "required": [
@@ -1050,9 +1307,11 @@
     {
       "tool_id": "uw_market",
       "premium": false,
+      "write": false,
       "commands": [
         {
           "name": "market_tide",
+          "method": "GET",
           "route": "/api/market/market-tide",
           "description": "Get market tide data showing net premium flow (date optional; otm_only, interval_5m optional)",
           "required": [],
@@ -1065,6 +1324,7 @@
         },
         {
           "name": "sector_tide",
+          "method": "GET",
           "route": "/api/market/{sector}/sector-tide",
           "description": "Get sector-specific tide (sector required; date optional)",
           "required": [
@@ -1077,6 +1337,7 @@
         },
         {
           "name": "etf_tide",
+          "method": "GET",
           "route": "/api/market/{ticker}/etf-tide",
           "description": "Get ETF-based tide (ticker required; date optional)",
           "required": [
@@ -1089,6 +1350,7 @@
         },
         {
           "name": "sector_etfs",
+          "method": "GET",
           "route": "/api/market/sector-etfs",
           "description": "Get SPDR sector ETF statistics",
           "required": [],
@@ -1097,6 +1359,7 @@
         },
         {
           "name": "economic_calendar",
+          "method": "GET",
           "route": "/api/market/economic-calendar",
           "description": "Get economic calendar events",
           "required": [],
@@ -1105,6 +1368,7 @@
         },
         {
           "name": "fda_calendar",
+          "method": "GET",
           "route": "/api/market/fda-calendar",
           "description": "Get FDA calendar (announced_date_min/max, target_date_min/max, drug, ticker, limit optional)",
           "required": [],
@@ -1121,6 +1385,7 @@
         },
         {
           "name": "correlations",
+          "method": "GET",
           "route": "/api/market/correlations",
           "description": "Get correlations between tickers (tickers required; interval, start_date, end_date optional)",
           "required": [
@@ -1135,6 +1400,7 @@
         },
         {
           "name": "insider_buy_sells",
+          "method": "GET",
           "route": "/api/market/insider-buy-sells",
           "description": "Get total insider buy/sell statistics (limit optional)",
           "required": [],
@@ -1145,6 +1411,7 @@
         },
         {
           "name": "oi_change",
+          "method": "GET",
           "route": "/api/market/oi-change",
           "description": "Get top OI changes (date, limit, order optional)",
           "required": [],
@@ -1157,6 +1424,7 @@
         },
         {
           "name": "top_net_impact",
+          "method": "GET",
           "route": "/api/market/top-net-impact",
           "description": "Get top tickers by net premium (date, issue_types, limit optional)",
           "required": [],
@@ -1169,6 +1437,7 @@
         },
         {
           "name": "total_options_volume",
+          "method": "GET",
           "route": "/api/market/total-options-volume",
           "description": "Get total market options volume (limit optional)",
           "required": [],
@@ -1179,6 +1448,7 @@
         },
         {
           "name": "options_pulse_sectors",
+          "method": "GET",
           "route": "/api/options-pulse/sectors",
           "description": "Get options pulse by sector/industry (date optional)",
           "required": [],
@@ -1189,6 +1459,7 @@
         },
         {
           "name": "options_pulse_top",
+          "method": "GET",
           "route": "/api/options-pulse/top",
           "description": "Options pulse scanner across the market (direction, date, ticker, min_score, max_score, min_txn, limit optional)",
           "required": [],
@@ -1205,6 +1476,7 @@
         },
         {
           "name": "options_pulse_total",
+          "method": "GET",
           "route": "/api/options-pulse/total",
           "description": "Get market-wide options pulse (date optional)",
           "required": [],
@@ -1215,6 +1487,7 @@
         },
         {
           "name": "volatility_anomaly_top",
+          "method": "GET",
           "route": "/api/volatility/anomaly/top",
           "description": "Get top volatility anomalies (direction required; date, limit optional)",
           "required": [
@@ -1228,6 +1501,7 @@
         },
         {
           "name": "volatility_character_top",
+          "method": "GET",
           "route": "/api/volatility/character/top",
           "description": "Get top volatility character (date, limit, sort, dir optional)",
           "required": [],
@@ -1240,7 +1514,42 @@
           "premium": false
         },
         {
+          "name": "option_sentiment_top",
+          "method": "GET",
+          "route": "/api/volatility/option-sentiment/top",
+          "description": "Screen the most bullish/bearish tickers by options positioning — VWKS + AVAR score (direction, date, limit optional)",
+          "required": [],
+          "optional": [
+            "direction",
+            "date",
+            "limit"
+          ],
+          "premium": false
+        },
+        {
+          "name": "daily_report",
+          "method": "GET",
+          "route": "/api/market/daily-report",
+          "description": "One-call daily digest — biggest volatility and skew moves over the liquid options universe, top net-premium flow, market tide and the day's catalysts (date, limit optional)",
+          "required": [],
+          "optional": [
+            "date",
+            "limit"
+          ],
+          "premium": false
+        },
+        {
+          "name": "risk_free_rates",
+          "method": "GET",
+          "route": "/api/market/risk-free-rates",
+          "description": "Newest risk free rates — SPX box rates per expiry implied by put-call parity, plus treasury rates",
+          "required": [],
+          "optional": [],
+          "premium": false
+        },
+        {
           "name": "vix_term_structure",
+          "method": "GET",
           "route": "/api/volatility/vix-term-structure",
           "description": "Get VIX term structure (history_days optional)",
           "required": [],
@@ -1254,9 +1563,11 @@
     {
       "tool_id": "uw_darkpool",
       "premium": false,
+      "write": false,
       "commands": [
         {
           "name": "recent",
+          "method": "GET",
           "route": "/api/darkpool/recent",
           "description": "Get recent darkpool trades across the market",
           "required": [],
@@ -1270,12 +1581,14 @@
             "min_volume",
             "max_volume",
             "order",
-            "order_by"
+            "order_by",
+            "cancellation_status"
           ],
           "premium": false
         },
         {
           "name": "ticker",
+          "method": "GET",
           "route": "/api/darkpool/{ticker}",
           "description": "Get darkpool trades for a specific ticker",
           "required": [
@@ -1293,12 +1606,14 @@
             "min_volume",
             "max_volume",
             "order",
-            "order_by"
+            "order_by",
+            "cancellation_status"
           ],
           "premium": false
         },
         {
           "name": "price_levels",
+          "method": "GET",
           "route": "/api/darkpool/{ticker}/price-levels",
           "description": "Get darkpool & lit volume concentration by price level for a ticker (ticker required; date optional)",
           "required": [
@@ -1314,33 +1629,39 @@
     {
       "tool_id": "uw_congress",
       "premium": false,
+      "write": false,
       "commands": [
         {
           "name": "recent_trades",
+          "method": "GET",
           "route": "/api/congress/recent-trades",
           "description": "Get recent trades by congress members",
           "required": [],
           "optional": [
             "ticker",
             "date",
+            "page",
             "limit"
           ],
           "premium": false
         },
         {
           "name": "late_reports",
+          "method": "GET",
           "route": "/api/congress/late-reports",
           "description": "Get recent late reports by congress members",
           "required": [],
           "optional": [
             "ticker",
             "date",
+            "page",
             "limit"
           ],
           "premium": false
         },
         {
           "name": "congress_trader",
+          "method": "GET",
           "route": "/api/congress/congress-trader",
           "description": "Get trades by a specific congress member (name required)",
           "required": [],
@@ -1356,6 +1677,7 @@
         },
         {
           "name": "politicians",
+          "method": "GET",
           "route": "/api/congress/politicians",
           "description": "List politicians with trade data (trade count, first/last trade date, party, chamber, gender). Optional last_traded_within_months filter.",
           "required": [],
@@ -1369,9 +1691,11 @@
     {
       "tool_id": "uw_insider",
       "premium": false,
+      "write": false,
       "commands": [
         {
           "name": "transactions",
+          "method": "GET",
           "route": "/api/insider/transactions",
           "description": "Get insider transactions with filters. Use ticker_symbol for comma-separated tickers (e.g., AAPL,INTC)",
           "required": [],
@@ -1402,18 +1726,24 @@
             "security_ad_codes",
             "start_date",
             "end_date",
-            "group"
+            "group",
+            "form_types",
+            "reporter_cik",
+            "cursor"
           ],
           "premium": false
         },
         {
           "name": "sector_flow",
+          "method": "GET",
           "route": "/api/insider/{sector}/sector-flow",
           "description": "Get aggregated insider flow for a sector (sector required)",
           "required": [
             "sector"
           ],
           "optional": [
+            "order",
+            "order_direction",
             "limit",
             "page"
           ],
@@ -1421,6 +1751,7 @@
         },
         {
           "name": "ticker_flow",
+          "method": "GET",
           "route": "/api/insider/{ticker}/ticker-flow",
           "description": "Get aggregated insider flow for a ticker (ticker required)",
           "required": [
@@ -1434,6 +1765,7 @@
         },
         {
           "name": "insiders",
+          "method": "GET",
           "route": "/api/insider/{ticker}",
           "description": "Get all insiders for a ticker (ticker required)",
           "required": [
@@ -1447,9 +1779,11 @@
     {
       "tool_id": "uw_institutions",
       "premium": false,
+      "write": false,
       "commands": [
         {
           "name": "list",
+          "method": "GET",
           "route": "/api/institutions",
           "description": "List institutions with filters",
           "required": [],
@@ -1469,6 +1803,7 @@
         },
         {
           "name": "holdings",
+          "method": "GET",
           "route": "/api/institution/{name}/holdings",
           "description": "Get holdings for an institution (name required)",
           "required": [
@@ -1489,6 +1824,7 @@
         },
         {
           "name": "activity",
+          "method": "GET",
           "route": "/api/institution/{name}/activity",
           "description": "Get trading activity for an institution (name required)",
           "required": [
@@ -1505,6 +1841,7 @@
         },
         {
           "name": "activity_v2",
+          "method": "GET",
           "route": "/api/institution/{name}/activity/v2",
           "description": "Get trading activity v2 with enhanced data for an institution (name required; date, start_date, end_date optional)",
           "required": [
@@ -1524,6 +1861,7 @@
         },
         {
           "name": "sectors",
+          "method": "GET",
           "route": "/api/institution/{name}/sectors",
           "description": "Get sector exposure for an institution (name required)",
           "required": [
@@ -1538,6 +1876,7 @@
         },
         {
           "name": "ownership",
+          "method": "GET",
           "route": "/api/institution/{ticker}/ownership",
           "description": "Get institutional ownership of a ticker (ticker required)",
           "required": [
@@ -1556,7 +1895,28 @@
           "premium": false
         },
         {
+          "name": "option_holders",
+          "method": "GET",
+          "route": "/api/institution/{ticker}/option-holders",
+          "description": "Get institutions that reported call or put positions in a ticker in their 13F filings (ticker required; date, start_date, end_date, tags, order, order_direction, limit, page optional)",
+          "required": [
+            "ticker"
+          ],
+          "optional": [
+            "date",
+            "start_date",
+            "end_date",
+            "tags",
+            "order",
+            "order_direction",
+            "limit",
+            "page"
+          ],
+          "premium": false
+        },
+        {
           "name": "latest_filings",
+          "method": "GET",
           "route": "/api/institutions/latest_filings",
           "description": "Get latest institutional filings",
           "required": [],
@@ -1575,9 +1935,11 @@
     {
       "tool_id": "uw_earnings",
       "premium": false,
+      "write": false,
       "commands": [
         {
           "name": "premarket",
+          "method": "GET",
           "route": "/api/earnings/premarket",
           "description": "Get premarket earnings for a date",
           "required": [],
@@ -1590,6 +1952,7 @@
         },
         {
           "name": "afterhours",
+          "method": "GET",
           "route": "/api/earnings/afterhours",
           "description": "Get afterhours earnings for a date",
           "required": [],
@@ -1602,6 +1965,7 @@
         },
         {
           "name": "ticker",
+          "method": "GET",
           "route": "/api/earnings/{ticker}",
           "description": "Get historical earnings for a ticker (ticker required)",
           "required": [
@@ -1615,9 +1979,11 @@
     {
       "tool_id": "uw_etf",
       "premium": false,
+      "write": false,
       "commands": [
         {
           "name": "info",
+          "method": "GET",
           "route": "/api/etfs/{ticker}/info",
           "description": "Get ETF information (ticker required)",
           "required": [
@@ -1628,6 +1994,7 @@
         },
         {
           "name": "holdings",
+          "method": "GET",
           "route": "/api/etfs/{ticker}/holdings",
           "description": "Get ETF holdings (ticker required)",
           "required": [
@@ -1638,6 +2005,7 @@
         },
         {
           "name": "exposure",
+          "method": "GET",
           "route": "/api/etfs/{ticker}/exposure",
           "description": "Get ETFs that hold a ticker (ticker required)",
           "required": [
@@ -1648,6 +2016,7 @@
         },
         {
           "name": "in_outflow",
+          "method": "GET",
           "route": "/api/etfs/{ticker}/in-outflow",
           "description": "Get ETF inflow/outflow data (ticker required)",
           "required": [
@@ -1661,6 +2030,7 @@
         },
         {
           "name": "weights",
+          "method": "GET",
           "route": "/api/etfs/{ticker}/weights",
           "description": "Get sector and country weights (ticker required)",
           "required": [
@@ -1674,9 +2044,11 @@
     {
       "tool_id": "uw_screener",
       "premium": false,
+      "write": false,
       "commands": [
         {
           "name": "stocks",
+          "method": "GET",
           "route": "/api/screener/stocks",
           "description": "Screen stocks with various filters",
           "required": [],
@@ -1746,12 +2118,59 @@
             "max_put_call_ratio",
             "min_stock_volume_vs_avg30_volume",
             "max_avg30_volume",
-            "date"
+            "date",
+            "query",
+            "industry",
+            "limit",
+            "offset",
+            "min_pct_price_change_1_year",
+            "max_pct_price_change_1_year",
+            "min_pct_price_change_6_month",
+            "max_pct_price_change_6_month",
+            "min_pct_price_change_3_month",
+            "max_pct_price_change_3_month",
+            "min_pct_price_change_1_month",
+            "max_pct_price_change_1_month",
+            "min_pct_price_change_1_week",
+            "max_pct_price_change_1_week",
+            "min_distance_to_sma_10",
+            "max_distance_to_sma_10",
+            "min_distance_to_sma_14",
+            "max_distance_to_sma_14",
+            "min_distance_to_sma_20",
+            "max_distance_to_sma_20",
+            "min_distance_to_sma_50",
+            "max_distance_to_sma_50",
+            "min_distance_to_sma_200",
+            "max_distance_to_sma_200",
+            "min_distance_to_ema_9",
+            "max_distance_to_ema_9",
+            "min_distance_to_ema_14",
+            "max_distance_to_ema_14",
+            "min_distance_to_ema_20",
+            "max_distance_to_ema_20",
+            "min_distance_to_ema_21",
+            "max_distance_to_ema_21",
+            "min_distance_to_ema_50",
+            "max_distance_to_ema_50",
+            "min_distance_to_bb_14_2_upper",
+            "max_distance_to_bb_14_2_upper",
+            "min_distance_to_bb_14_2_middle",
+            "max_distance_to_bb_14_2_middle",
+            "min_distance_to_bb_14_2_lower",
+            "max_distance_to_bb_14_2_lower",
+            "min_distance_to_bb_20_2_upper",
+            "max_distance_to_bb_20_2_upper",
+            "min_distance_to_bb_20_2_middle",
+            "max_distance_to_bb_20_2_middle",
+            "min_distance_to_bb_20_2_lower",
+            "max_distance_to_bb_20_2_lower"
           ],
           "premium": false
         },
         {
           "name": "option_contracts",
+          "method": "GET",
           "route": "/api/screener/option-contracts",
           "description": "Screen option contracts with filters",
           "required": [],
@@ -1855,12 +2274,41 @@
             "max_transactions",
             "min_close",
             "max_close",
-            "date"
+            "date",
+            "is_itm",
+            "exclude_itm",
+            "close_greater_avg",
+            "min_ticker_open_int",
+            "max_ticker_open_int",
+            "min_ticker_avg_7_day_volume",
+            "max_ticker_avg_7_day_volume",
+            "min_ticker_avg_30_day_volume",
+            "max_ticker_avg_30_day_volume",
+            "min_volume_ticker_oi_ratio",
+            "max_volume_ticker_oi_ratio",
+            "min_volume_avg_7_day_volume_ratio",
+            "max_volume_avg_7_day_volume_ratio",
+            "min_volume_avg_30_day_volume_ratio",
+            "max_volume_avg_30_day_volume_ratio",
+            "min_size_avg_7_day_volume_ratio",
+            "max_size_avg_7_day_volume_ratio",
+            "min_size_avg_30_day_volume_ratio",
+            "max_size_avg_30_day_volume_ratio"
           ],
           "premium": false
         },
         {
+          "name": "stocks_dsl",
+          "method": "GET",
+          "route": "/api/screener/stocks/dsl",
+          "description": "Get the stock screener query language — EBNF grammar, fields, functions, operators, scopes, examples and available watchlist names — for the 'query' param of 'stocks'",
+          "required": [],
+          "optional": [],
+          "premium": false
+        },
+        {
           "name": "analysts",
+          "method": "GET",
           "route": "/api/screener/analysts",
           "description": "Screen analyst ratings",
           "required": [],
@@ -1876,6 +2324,7 @@
         },
         {
           "name": "unusual_activity",
+          "method": "GET",
           "route": "/api/option-activity/unusual",
           "description": "Get option contracts flagged as unusual — the API equivalent of the live options flow \"unusual\" view (all params optional)",
           "required": [],
@@ -1898,9 +2347,11 @@
     {
       "tool_id": "uw_shorts",
       "premium": false,
+      "write": false,
       "commands": [
         {
           "name": "data",
+          "method": "GET",
           "route": "/api/shorts/{ticker}/data",
           "description": "Get short data for a ticker (ticker required)",
           "required": [
@@ -1914,6 +2365,7 @@
         },
         {
           "name": "ftds",
+          "method": "GET",
           "route": "/api/shorts/{ticker}/ftds",
           "description": "Get failure to deliver data (ticker required)",
           "required": [
@@ -1924,6 +2376,7 @@
         },
         {
           "name": "interest_float",
+          "method": "GET",
           "route": "/api/shorts/{ticker}/interest-float",
           "description": "Get short interest as percent of float (ticker required)",
           "required": [
@@ -1934,6 +2387,7 @@
         },
         {
           "name": "volume_ratio",
+          "method": "GET",
           "route": "/api/shorts/{ticker}/volume-and-ratio",
           "description": "Get short volume and ratio (ticker required)",
           "required": [
@@ -1944,6 +2398,7 @@
         },
         {
           "name": "volumes_by_exchange",
+          "method": "GET",
           "route": "/api/shorts/{ticker}/volumes-by-exchange",
           "description": "Get short volumes by exchange (ticker required)",
           "required": [
@@ -1957,6 +2412,7 @@
         },
         {
           "name": "interest_float_v2",
+          "method": "GET",
           "route": "/api/shorts/{ticker}/interest-float/v2",
           "description": "Get short interest as percent of float v2 with enhanced data (ticker required)",
           "required": [
@@ -1967,6 +2423,7 @@
         },
         {
           "name": "short_screener",
+          "method": "GET",
           "route": "/api/short_screener",
           "description": "Screen for stocks by short interest metrics (all params optional)",
           "required": [],
@@ -2003,9 +2460,11 @@
     {
       "tool_id": "uw_seasonality",
       "premium": false,
+      "write": false,
       "commands": [
         {
           "name": "market",
+          "method": "GET",
           "route": "/api/seasonality/market",
           "description": "Get market-wide seasonality data",
           "required": [],
@@ -2014,6 +2473,7 @@
         },
         {
           "name": "performers",
+          "method": "GET",
           "route": "/api/seasonality/{month}/performers",
           "description": "Get top/bottom performers for a month (month required, 1-12)",
           "required": [
@@ -2032,6 +2492,7 @@
         },
         {
           "name": "monthly",
+          "method": "GET",
           "route": "/api/seasonality/{ticker}/monthly",
           "description": "Get monthly seasonality for a ticker (ticker required)",
           "required": [
@@ -2042,6 +2503,7 @@
         },
         {
           "name": "year_month",
+          "method": "GET",
           "route": "/api/seasonality/{ticker}/year-month",
           "description": "Get year-month breakdown for a ticker (ticker required)",
           "required": [
@@ -2055,9 +2517,11 @@
     {
       "tool_id": "uw_news",
       "premium": false,
+      "write": false,
       "commands": [
         {
           "name": "headlines",
+          "method": "GET",
           "route": "/api/news/headlines",
           "description": "Get news headlines with optional filters (ticker, sources, search_term, major_only, page)",
           "required": [],
@@ -2076,9 +2540,11 @@
     {
       "tool_id": "uw_alerts",
       "premium": false,
+      "write": false,
       "commands": [
         {
           "name": "alerts",
+          "method": "GET",
           "route": "/api/alerts",
           "description": "Get triggered alerts for the user",
           "required": [],
@@ -2095,6 +2561,7 @@
         },
         {
           "name": "configurations",
+          "method": "GET",
           "route": "/api/alerts/configuration",
           "description": "Get alert configurations",
           "required": [],
@@ -2103,6 +2570,7 @@
         },
         {
           "name": "filters",
+          "method": "GET",
           "route": "/api/alerts/filters",
           "description": "Get the filter fields and accepted values available per alert type, plus which types this account may create",
           "required": [],
@@ -2111,6 +2579,7 @@
         },
         {
           "name": "query_grammar",
+          "method": "GET",
           "route": "/api/alerts/query/grammar",
           "description": "Get the alert query language grammar — targets, syntax, fields, functions, operators, scopes and examples (target optional)",
           "required": [],
@@ -2124,9 +2593,11 @@
     {
       "tool_id": "uw_politicians",
       "premium": true,
+      "write": false,
       "commands": [
         {
           "name": "people",
+          "method": "GET",
           "route": "/api/politician-portfolios/people",
           "description": "List all politicians",
           "required": [],
@@ -2135,6 +2606,7 @@
         },
         {
           "name": "portfolio",
+          "method": "GET",
           "route": "/api/politician-portfolios/{politician_id}",
           "description": "Get a politician's portfolio (politician_id required; optional: aggregate_all_portfolios)",
           "required": [
@@ -2147,6 +2619,7 @@
         },
         {
           "name": "recent_trades",
+          "method": "GET",
           "route": "/api/politician-portfolios/recent_trades",
           "description": "Get recent politician trades (optional: date, ticker, politician_id, filter_late_reports, disclosure_newer_than, disclosure_older_than, transaction_newer_than, transaction_older_than)",
           "required": [],
@@ -2166,6 +2639,7 @@
         },
         {
           "name": "holders",
+          "method": "GET",
           "route": "/api/politician-portfolios/holders/{ticker}",
           "description": "Get politicians holding a ticker (ticker required; optional: aggregate_all_portfolios)",
           "required": [
@@ -2178,6 +2652,7 @@
         },
         {
           "name": "disclosures",
+          "method": "GET",
           "route": "/api/politician-portfolios/disclosures",
           "description": "Get annual disclosure file records (optional: politician_id, latest_only, year)",
           "required": [],
@@ -2193,9 +2668,11 @@
     {
       "tool_id": "uw_unusual_trades",
       "premium": true,
+      "write": false,
       "commands": [
         {
           "name": "recent",
+          "method": "GET",
           "route": "/api/congress/unusual-trades",
           "description": "List unusual congressional trades, optionally filtered by reason tag(s).",
           "required": [],
@@ -2208,6 +2685,7 @@
         },
         {
           "name": "by_tickers",
+          "method": "GET",
           "route": "/api/congress/unusual-trades/by-tickers",
           "description": "List unusual trades filtered by ticker(s), date range, transaction type, or politician name.",
           "required": [],
@@ -2224,6 +2702,7 @@
         },
         {
           "name": "chart_data",
+          "method": "GET",
           "route": "/api/congress/unusual-trades/chart-data",
           "description": "Trade points + SPY benchmark closes over a date range, suitable for plotting.",
           "required": [],
@@ -2235,6 +2714,7 @@
         },
         {
           "name": "stats",
+          "method": "GET",
           "route": "/api/congress/unusual-trades/stats",
           "description": "Aggregate overview statistics (top politicians, party/chamber breakdowns, committees, industries, top tickers).",
           "required": [],
@@ -2246,9 +2726,11 @@
     {
       "tool_id": "uw_private_markets",
       "premium": true,
+      "write": false,
       "commands": [
         {
           "name": "companies",
+          "method": "GET",
           "route": "/api/private-markets/companies",
           "description": "List private-markets companies (optional filters: sector, name).",
           "required": [],
@@ -2262,6 +2744,7 @@
         },
         {
           "name": "company_profile",
+          "method": "GET",
           "route": "/api/private-markets/companies/{npm_ticker}",
           "description": "Profile for one company including latest implied price, total funding, and investor count.",
           "required": [
@@ -2272,6 +2755,7 @@
         },
         {
           "name": "funding",
+          "method": "GET",
           "route": "/api/private-markets/companies/{npm_ticker}/funding",
           "description": "Funding round history for a single company.",
           "required": [
@@ -2285,6 +2769,7 @@
         },
         {
           "name": "investors",
+          "method": "GET",
           "route": "/api/private-markets/companies/{npm_ticker}/investors",
           "description": "Disclosed investors for a single company.",
           "required": [
@@ -2298,6 +2783,7 @@
         },
         {
           "name": "management",
+          "method": "GET",
           "route": "/api/private-markets/companies/{npm_ticker}/management",
           "description": "Disclosed leadership for a single company.",
           "required": [
@@ -2311,6 +2797,7 @@
         },
         {
           "name": "pricing",
+          "method": "GET",
           "route": "/api/private-markets/companies/{npm_ticker}/pricing",
           "description": "Historical implied per-share pricing for a single company.",
           "required": [
@@ -2326,6 +2813,7 @@
         },
         {
           "name": "top_investors",
+          "method": "GET",
           "route": "/api/private-markets/investors",
           "description": "Most prolific investors across the dataset by distinct company count.",
           "required": [],
@@ -2337,6 +2825,7 @@
         },
         {
           "name": "investor_profile",
+          "method": "GET",
           "route": "/api/private-markets/investors/{name}",
           "description": "Portfolio of companies for a specific investor name.",
           "required": [
@@ -2347,6 +2836,7 @@
         },
         {
           "name": "search",
+          "method": "GET",
           "route": "/api/private-markets/search",
           "description": "Substring search across companies and investors.",
           "required": [
@@ -2362,9 +2852,11 @@
     {
       "tool_id": "uw_companies_extras",
       "premium": true,
+      "write": false,
       "commands": [
         {
           "name": "profile",
+          "method": "GET",
           "route": "/api/companies/{ticker}/profile",
           "description": "Full company profile including sector, industry, market cap, EBITDA, P/E, PEG, EPS, dividend yield, profit and operating margin, ROE, ROA, 52-week high and low, 50 and 200 day moving averages, analyst target price, and analyst rating breakdown (strong-buy, buy, hold, sell, strong-sell counts). Use for \"what's the market cap of X?\", \"show me valuation metrics\", \"what's the analyst consensus on X?\".",
           "required": [
@@ -2375,6 +2867,7 @@
         },
         {
           "name": "dividends",
+          "method": "GET",
           "route": "/api/companies/{ticker}/dividends",
           "description": "Full historical dividend events with ex-date, declaration date, record date, payment date, and amount. Use for dividend yield analysis, total return calculations, or backtest setup.",
           "required": [
@@ -2385,6 +2878,7 @@
         },
         {
           "name": "splits",
+          "method": "GET",
           "route": "/api/companies/{ticker}/splits",
           "description": "Historical stock-split events with effective date and split factor. Useful for normalizing historical price data.",
           "required": [
@@ -2395,6 +2889,7 @@
         },
         {
           "name": "earnings_estimates",
+          "method": "GET",
           "route": "/api/companies/{ticker}/earnings-estimates",
           "description": "Forward-looking analyst estimates by quarter or year, including EPS estimate avg, high, low, revenue estimate avg, high, low, analyst counts, and recent revisions. Use to compare actuals against consensus.",
           "required": [
@@ -2405,6 +2900,7 @@
         },
         {
           "name": "transcript",
+          "method": "GET",
           "route": "/api/companies/{ticker}/transcripts/{quarter}",
           "description": "Full earnings-call transcript with speakers, titles, statements, and per-statement sentiment scores. Pass ticker plus quarter (e.g. \"2024Q1\"). Use for sentiment analysis, exec quotes, or guidance research.",
           "required": [
@@ -2419,9 +2915,11 @@
     {
       "tool_id": "uw_macro",
       "premium": true,
+      "write": false,
       "commands": [
         {
           "name": "commodity",
+          "method": "GET",
           "route": "/api/commodities/{name}",
           "description": "Price series for a single commodity. Names: wti, brent, natural-gas, copper, aluminum, wheat, corn, cotton, sugar, coffee, all-commodities. Optional interval (daily, weekly, monthly, quarterly, annual; default monthly). Returns name, unit (e.g. \"dollars per barrel\"), and an array of {date, value}.",
           "required": [
@@ -2434,6 +2932,7 @@
         },
         {
           "name": "economy",
+          "method": "GET",
           "route": "/api/economy/{indicator}",
           "description": "US economic indicator series. Indicators: gdp, gdp-per-capita, treasury-yield, fed-funds, cpi, inflation, retail-sales, durables, unemployment, payrolls. Optional interval (daily, weekly, monthly, quarterly, annual, semiannual). For treasury-yield, also pass maturity (3month, 2year, 5year, 7year, 10year, 30year). Returns the same {name, unit, data:[{date, value}]} shape.",
           "required": [
@@ -2450,9 +2949,11 @@
     {
       "tool_id": "uw_forex",
       "premium": true,
+      "write": false,
       "commands": [
         {
           "name": "rate",
+          "method": "GET",
           "route": "/api/forex/rate",
           "description": "Live spot exchange rate for a currency pair, including bid and ask. Pass \"from\" and \"to\" (ISO 4217 codes, e.g. USD, EUR, JPY, GBP). Returns {from, to, rate, bid, ask, last_refreshed, time_zone}.",
           "required": [
@@ -2464,6 +2965,7 @@
         },
         {
           "name": "intraday",
+          "method": "GET",
           "route": "/api/forex/intraday",
           "description": "Intraday OHLC bars for a currency pair. Intervals: 1min, 5min, 15min, 30min, 60min (default 5min). Returns {from, to, interval, time_zone, bars:[{timestamp, open, high, low, close}]}.",
           "required": [
@@ -2477,6 +2979,7 @@
         },
         {
           "name": "history",
+          "method": "GET",
           "route": "/api/forex/history",
           "description": "Daily, weekly, or monthly OHLC bars. Use interval=daily | weekly | monthly (default daily). Same response shape as intraday.",
           "required": [
@@ -2493,9 +2996,11 @@
     {
       "tool_id": "uw_digital_currencies",
       "premium": true,
+      "write": false,
       "commands": [
         {
           "name": "intraday",
+          "method": "GET",
           "route": "/api/digital-currencies/intraday",
           "description": "Intraday OHLC bars for a digital asset against a fiat market. Intervals: 1min, 5min, 15min, 30min, 60min (default 5min). Pass {symbol: \"BTC\", market: \"USD\", interval: \"5min\"}. Returns {symbol, market, interval, time_zone, bars:[{timestamp, open, high, low, close, volume}]}.",
           "required": [
@@ -2509,6 +3014,7 @@
         },
         {
           "name": "history",
+          "method": "GET",
           "route": "/api/digital-currencies/history",
           "description": "Daily, weekly, or monthly OHLC bars. Use interval=daily | weekly | monthly (default daily). Same response shape as intraday.",
           "required": [
@@ -2525,9 +3031,11 @@
     {
       "tool_id": "uw_intel",
       "premium": true,
+      "write": false,
       "commands": [
         {
           "name": "movers",
+          "method": "GET",
           "route": "/api/market/movers",
           "description": "Today's top gainers, top losers, and most actively traded US tickers, pre-ranked, no input needed. Returns {last_updated, top_gainers:[...], top_losers:[...], most_active:[...]} with {ticker, price, change, change_percent, volume} per row. Use for \"what's moving today?\".",
           "required": [],
@@ -2536,6 +3044,7 @@
         },
         {
           "name": "ipo_calendar",
+          "method": "GET",
           "route": "/api/calendar/ipo",
           "description": "Upcoming IPOs over the next 3 months with name, ticker, date, price-range, currency, and exchange. Use for \"what's IPO'ing this week?\".",
           "required": [],
@@ -2544,6 +3053,7 @@
         },
         {
           "name": "listings",
+          "method": "GET",
           "route": "/api/companies/listings",
           "description": "Master list of US-traded securities. Pass status=\"active\" (default) for the current universe or status=\"delisted\" with an optional date for historical delistings. Useful for ticker validation, universe construction, or detecting recent delistings.",
           "required": [],
@@ -2555,6 +3065,7 @@
         },
         {
           "name": "analytics_window",
+          "method": "GET",
           "route": "/api/analytics/window",
           "description": "Fixed-window statistical analytics across one or more tickers. Pass symbols (comma-separated), range (ISO date or shorthand like \"2month\"/\"full\"), interval (1min..60min/DAILY/WEEKLY/MONTHLY), ohlc (open/high/low/close), and calculations (comma-separated: MIN, MAX, MEAN, MEDIAN, CUMULATIVE_RETURN, VARIANCE, STDDEV, MAX_DRAWDOWN, HISTOGRAM, AUTOCORRELATION, COVARIANCE, CORRELATION). Use for cross-asset stats (e.g. \"correlation between AAPL and SPY over the past 60 days\").",
           "required": [
@@ -2571,6 +3082,7 @@
         },
         {
           "name": "analytics_sliding",
+          "method": "GET",
           "route": "/api/analytics/sliding",
           "description": "Sliding-window version of the above. Same params plus window_size (default 20). Use for rolling statistics over time (e.g. rolling 20-day correlation).",
           "required": [
@@ -2591,9 +3103,11 @@
     {
       "tool_id": "uw_crypto",
       "premium": false,
+      "write": false,
       "commands": [
         {
           "name": "state",
+          "method": "GET",
           "route": "/api/crypto/{pair}/state",
           "description": "Get current state for a crypto pair with 24h OHLCV data (pair required)",
           "required": [
@@ -2604,6 +3118,7 @@
         },
         {
           "name": "ohlc",
+          "method": "GET",
           "route": "/api/crypto/{pair}/ohlc/{candle_size}",
           "description": "Get OHLC candles for a crypto pair (pair, candle_size required; limit, date optional)",
           "required": [
@@ -2618,6 +3133,7 @@
         },
         {
           "name": "whales_recent",
+          "method": "GET",
           "route": "/api/crypto/whales/recent",
           "description": "Get recent large crypto whale trades (limit optional)",
           "required": [],
@@ -2628,6 +3144,7 @@
         },
         {
           "name": "whale_transactions",
+          "method": "GET",
           "route": "/api/crypto/whale-transactions",
           "description": "Get whale transactions across blockchains (limit, blockchain, token_symbol optional)",
           "required": [],
@@ -2637,25 +3154,252 @@
             "token_symbol"
           ],
           "premium": false
+        },
+        {
+          "name": "tokens",
+          "method": "GET",
+          "route": "/api/crypto/list_tokens",
+          "description": "Screen Solana tokens by liquidity, supply, market cap, holders, 24h volume, age, symbol or name (all params optional)",
+          "required": [],
+          "optional": [
+            "min_liquidity",
+            "max_liquidity",
+            "min_total_supply",
+            "max_total_supply",
+            "min_circulating_supply",
+            "max_circulating_supply",
+            "min_market_cap",
+            "max_market_cap",
+            "min_holders",
+            "max_holders",
+            "min_volume_24h",
+            "max_volume_24h",
+            "hide_low_quality",
+            "min_created_at",
+            "max_created_at",
+            "symbol",
+            "name",
+            "sort",
+            "order",
+            "page",
+            "limit"
+          ],
+          "premium": false
+        },
+        {
+          "name": "token",
+          "method": "GET",
+          "route": "/api/crypto/token/{token}",
+          "description": "Get metadata, price, volume and trade counts of a token (token required)",
+          "required": [
+            "token"
+          ],
+          "optional": [],
+          "premium": false
+        },
+        {
+          "name": "token_stats",
+          "method": "GET",
+          "route": "/api/crypto/token/{token}/stats",
+          "description": "Get buy/sell swap counts, USD volume and unique wallets of a token over the trailing 5m, 1h, 6h and 24h (token required)",
+          "required": [
+            "token"
+          ],
+          "optional": [],
+          "premium": false
+        },
+        {
+          "name": "token_traders",
+          "method": "GET",
+          "route": "/api/crypto/token/{token}/traders",
+          "description": "Get the wallets that traded a token the most since the top of the previous hour (token required; sort, direction, limit optional)",
+          "required": [
+            "token"
+          ],
+          "optional": [
+            "sort",
+            "direction",
+            "limit"
+          ],
+          "premium": false
+        },
+        {
+          "name": "token_candles",
+          "method": "GET",
+          "route": "/api/crypto/candles/{interval}",
+          "description": "Get USD price candles of a token, for one pair or across every pair (interval required; token1 + from + to, or next_token)",
+          "required": [
+            "interval"
+          ],
+          "optional": [
+            "token1",
+            "token2",
+            "from",
+            "to",
+            "next_token"
+          ],
+          "premium": false
+        },
+        {
+          "name": "trades",
+          "method": "GET",
+          "route": "/api/crypto/trades",
+          "description": "Get the trades of a token — swaps plus liquidity adds/removes (token required unless next_token; owner, min_usd, exclude_round_trips, paging optional)",
+          "required": [],
+          "optional": [
+            "token",
+            "owner",
+            "next_token",
+            "from",
+            "to",
+            "before",
+            "before_tx",
+            "order",
+            "limit",
+            "min_usd",
+            "exclude_round_trips"
+          ],
+          "premium": false
+        },
+        {
+          "name": "large_trades",
+          "method": "GET",
+          "route": "/api/crypto/trades/large",
+          "description": "Get swaps worth at least min_usd (default and minimum $50,000) across all tokens (paging optional)",
+          "required": [],
+          "optional": [
+            "next_token",
+            "from",
+            "to",
+            "before",
+            "before_tx",
+            "order",
+            "limit",
+            "min_usd",
+            "exclude_round_trips"
+          ],
+          "premium": false
+        },
+        {
+          "name": "pools_active",
+          "method": "GET",
+          "route": "/api/crypto/pools/active",
+          "description": "Get the liquidity pools with the most swaps or USD volume over a trailing window (window, token, sort, limit optional)",
+          "required": [],
+          "optional": [
+            "window",
+            "token",
+            "sort",
+            "limit"
+          ],
+          "premium": false
+        },
+        {
+          "name": "pool_stats",
+          "method": "GET",
+          "route": "/api/crypto/pool/{pool}/stats",
+          "description": "Get swap trades, volume, tokens and top wallets of a pool (pool required; window optional)",
+          "required": [
+            "pool"
+          ],
+          "optional": [
+            "window"
+          ],
+          "premium": false
+        },
+        {
+          "name": "pool_trades",
+          "method": "GET",
+          "route": "/api/crypto/pool/{pool}/trades",
+          "description": "Get the trades in a pool (pool required; token, min_usd, paging optional)",
+          "required": [
+            "pool"
+          ],
+          "optional": [
+            "token",
+            "next_token",
+            "from",
+            "to",
+            "before",
+            "before_tx",
+            "order",
+            "limit",
+            "min_usd"
+          ],
+          "premium": false
+        },
+        {
+          "name": "wallets_active",
+          "method": "GET",
+          "route": "/api/crypto/wallets/active",
+          "description": "Get the wallets with the most swaps or USD volume over a trailing window (window, token, sort, limit optional)",
+          "required": [],
+          "optional": [
+            "window",
+            "token",
+            "sort",
+            "limit"
+          ],
+          "premium": false
+        },
+        {
+          "name": "wallet_stats",
+          "method": "GET",
+          "route": "/api/crypto/wallet/{wallet}/stats",
+          "description": "Get realized/unrealized PnL and win rate of a wallet, overall and per token (wallet required; window, token optional)",
+          "required": [
+            "wallet"
+          ],
+          "optional": [
+            "window",
+            "token"
+          ],
+          "premium": false
+        },
+        {
+          "name": "wallet_trades",
+          "method": "GET",
+          "route": "/api/crypto/wallet/{wallet}/trades",
+          "description": "Get the trades of a wallet (wallet required; token, min_usd, paging optional)",
+          "required": [
+            "wallet"
+          ],
+          "optional": [
+            "token",
+            "next_token",
+            "from",
+            "to",
+            "before",
+            "before_tx",
+            "order",
+            "limit",
+            "min_usd"
+          ],
+          "premium": false
         }
       ]
     },
     {
       "tool_id": "uw_fundamentals",
       "premium": false,
+      "write": false,
       "commands": [
         {
           "name": "fundamental_breakdown",
+          "method": "GET",
           "route": "/api/stock/{ticker}/fundamental-breakdown",
           "description": "Get fundamental breakdown with revenue segments, EPS, RSU data, and dividends for a ticker",
           "required": [
             "ticker"
           ],
-          "optional": [],
+          "optional": [
+            "period"
+          ],
           "premium": false
         },
         {
           "name": "financials",
+          "method": "GET",
           "route": "/api/stock/{ticker}/financials",
           "description": "Get combined financial data (income statements, balance sheets, cash flows, and earnings) for a ticker",
           "required": [
@@ -2666,6 +3410,7 @@
         },
         {
           "name": "income_statements",
+          "method": "GET",
           "route": "/api/stock/{ticker}/income-statements",
           "description": "Get income statement data (revenue, expenses, net income, EBITDA, etc.)",
           "required": [
@@ -2678,6 +3423,7 @@
         },
         {
           "name": "balance_sheets",
+          "method": "GET",
           "route": "/api/stock/{ticker}/balance-sheets",
           "description": "Get balance sheet data (assets, liabilities, equity, debt, etc.)",
           "required": [
@@ -2690,6 +3436,7 @@
         },
         {
           "name": "cash_flows",
+          "method": "GET",
           "route": "/api/stock/{ticker}/cash-flows",
           "description": "Get cash flow data (operating, investing, financing cash flows, capex, dividends, etc.)",
           "required": [
@@ -2702,6 +3449,7 @@
         },
         {
           "name": "financial_earnings",
+          "method": "GET",
           "route": "/api/stock/{ticker}/earnings",
           "description": "Get reported and estimated EPS, earnings surprises",
           "required": [
@@ -2717,9 +3465,11 @@
     {
       "tool_id": "uw_technicals",
       "premium": false,
+      "write": false,
       "commands": [
         {
           "name": "technical_indicator",
+          "method": "GET",
           "route": "/api/stock/{ticker}/technical-indicator/{function}",
           "description": "Get technical indicator time series data for a ticker",
           "required": [
@@ -2739,9 +3489,11 @@
     {
       "tool_id": "uw_predictions",
       "premium": false,
+      "write": false,
       "commands": [
         {
           "name": "unusual",
+          "method": "GET",
           "route": "/api/predictions/unusual",
           "description": "Get prediction markets with unusual activity (categories, limit, offset optional)",
           "required": [],
@@ -2754,6 +3506,7 @@
         },
         {
           "name": "whales",
+          "method": "GET",
           "route": "/api/predictions/whales",
           "description": "Get large prediction market traders",
           "required": [],
@@ -2762,6 +3515,7 @@
         },
         {
           "name": "smart_money",
+          "method": "GET",
           "route": "/api/predictions/smart-money",
           "description": "Get profitable prediction market traders (categories, min_price, max_price optional)",
           "required": [],
@@ -2774,6 +3528,7 @@
         },
         {
           "name": "insiders",
+          "method": "GET",
           "route": "/api/predictions/insiders",
           "description": "Get potential insider activity on prediction markets",
           "required": [],
@@ -2782,6 +3537,7 @@
         },
         {
           "name": "search_users",
+          "method": "GET",
           "route": "/api/predictions/search-users",
           "description": "Search for prediction market users by query (q required)",
           "required": [
@@ -2792,6 +3548,7 @@
         },
         {
           "name": "market",
+          "method": "GET",
           "route": "/api/predictions/market/{asset_id}",
           "description": "Get prediction market details for a given asset (asset_id required)",
           "required": [
@@ -2802,6 +3559,7 @@
         },
         {
           "name": "positions",
+          "method": "GET",
           "route": "/api/predictions/market/{asset_id}/positions",
           "description": "Get positions for a given prediction market asset (asset_id required)",
           "required": [
@@ -2812,6 +3570,7 @@
         },
         {
           "name": "liquidity",
+          "method": "GET",
           "route": "/api/predictions/market/{asset_id}/liquidity",
           "description": "Get liquidity data for a given prediction market asset (asset_id required)",
           "required": [
@@ -2822,6 +3581,7 @@
         },
         {
           "name": "user",
+          "method": "GET",
           "route": "/api/predictions/user/{user_id}",
           "description": "Get a prediction market user profile (user_id required)",
           "required": [
@@ -2829,15 +3589,34 @@
           ],
           "optional": [],
           "premium": false
+        },
+        {
+          "name": "ticker",
+          "method": "GET",
+          "route": "/api/predictions/ticker/{ticker}",
+          "description": "Get the prediction markets (or with view=events, their events) about a stock ticker (ticker required; view, event_types, include_closed, limit, offset optional)",
+          "required": [
+            "ticker"
+          ],
+          "optional": [
+            "view",
+            "event_types",
+            "include_closed",
+            "limit",
+            "offset"
+          ],
+          "premium": false
         }
       ]
     },
     {
       "tool_id": "uw_potus",
       "premium": false,
+      "write": false,
       "commands": [
         {
           "name": "posts",
+          "method": "GET",
           "route": "/api/potus/posts",
           "description": "Get the President's recent posts (limit, page, search_term optional)",
           "required": [],
@@ -2850,6 +3629,7 @@
         },
         {
           "name": "schedule",
+          "method": "GET",
           "route": "/api/potus/schedule",
           "description": "Get the President's public schedule (date, limit, page optional)",
           "required": [],
@@ -2865,19 +3645,23 @@
     {
       "tool_id": "uw_futures",
       "premium": true,
+      "write": false,
       "commands": [
         {
           "name": "contracts",
+          "method": "GET",
           "route": "/api/futures/contracts",
           "description": "List active CME contracts with recent trading activity (days optional)",
           "required": [],
           "optional": [
-            "days"
+            "days",
+            "q"
           ],
           "premium": false
         },
         {
           "name": "flow",
+          "method": "GET",
           "route": "/api/futures/flow",
           "description": "Newest-first trade prints across ALL contracts (limit, older_than, newer_than, products, side, min_size, max_size, min_price, max_price, include_spreads optional)",
           "required": [],
@@ -2891,12 +3675,17 @@
             "max_size",
             "min_price",
             "max_price",
-            "include_spreads"
+            "include_spreads",
+            "min_notional",
+            "skip_blocks",
+            "blocks_only",
+            "sweeps_only"
           ],
           "premium": false
         },
         {
           "name": "trades",
+          "method": "GET",
           "route": "/api/futures/{contract}/trades",
           "description": "Newest-first trade prints for one contract (contract required; limit, older_than, newer_than optional)",
           "required": [
@@ -2905,12 +3694,16 @@
           "optional": [
             "limit",
             "older_than",
-            "newer_than"
+            "newer_than",
+            "min_notional",
+            "skip_blocks",
+            "blocks_only"
           ],
           "premium": false
         },
         {
           "name": "candles",
+          "method": "GET",
           "route": "/api/futures/{contract}/candles",
           "description": "OHLCV candles for one contract (contract required; interval, range optional)",
           "required": [
@@ -2924,12 +3717,633 @@
         },
         {
           "name": "stats",
+          "method": "GET",
           "route": "/api/futures/{contract}/stats",
           "description": "Latest session stats — settlement, settlement date, open interest, volume (contract required)",
           "required": [
             "contract"
           ],
           "optional": [],
+          "premium": false
+        },
+        {
+          "name": "display_factors",
+          "method": "GET",
+          "route": "/api/futures/display_factors",
+          "description": "CME per-instrument display factors for converting raw integer prices to displayed decimals (asset, subtype, after_id, after_symbol, history, limit optional)",
+          "required": [],
+          "optional": [
+            "asset",
+            "subtype",
+            "after_id",
+            "after_symbol",
+            "history",
+            "limit"
+          ],
+          "premium": false
+        },
+        {
+          "name": "display_factor",
+          "method": "GET",
+          "route": "/api/futures/display_factors/{security_id}",
+          "description": "Display factor for one CME security_id (security_id required; symbol optional)",
+          "required": [
+            "security_id"
+          ],
+          "optional": [
+            "symbol"
+          ],
+          "premium": false
+        },
+        {
+          "name": "display_factor_history",
+          "method": "GET",
+          "route": "/api/futures/display_factors/{security_id}/history",
+          "description": "Every definition a security_id has carried, oldest first (security_id required)",
+          "required": [
+            "security_id"
+          ],
+          "optional": [],
+          "premium": false
+        }
+      ]
+    },
+    {
+      "tool_id": "uw_crypto_options",
+      "premium": false,
+      "write": false,
+      "commands": [
+        {
+          "name": "instruments",
+          "method": "GET",
+          "route": "/api/crypto/options/instruments",
+          "description": "List the underlyings with listed options, ordered by 24h volume, with spot price",
+          "required": [],
+          "optional": [],
+          "premium": false
+        },
+        {
+          "name": "chain",
+          "method": "GET",
+          "route": "/api/crypto/options/chain",
+          "description": "Get the unexpired options of an underlying, one row per strike and expiry with the call and the put (symbol required; expiry optional)",
+          "required": [
+            "symbol"
+          ],
+          "optional": [
+            "expiry"
+          ],
+          "premium": false
+        },
+        {
+          "name": "chain_history",
+          "method": "GET",
+          "route": "/api/crypto/options/chain/history",
+          "description": "Get the scraped states of the call and put at one strike and expiry, latest first (symbol, strike, expiry required; start, end, limit, offset optional)",
+          "required": [
+            "symbol",
+            "strike",
+            "expiry"
+          ],
+          "optional": [
+            "start",
+            "end",
+            "limit",
+            "offset"
+          ],
+          "premium": false
+        },
+        {
+          "name": "timeseries",
+          "method": "GET",
+          "route": "/api/crypto/options/timeseries",
+          "description": "Get volume, open interest and IV of all options of an underlying per time bucket (symbol, timeframe required; start, end, limit, offset optional)",
+          "required": [
+            "symbol",
+            "timeframe"
+          ],
+          "optional": [
+            "start",
+            "end",
+            "limit",
+            "offset"
+          ],
+          "premium": false
+        },
+        {
+          "name": "volatility_surface",
+          "method": "GET",
+          "route": "/api/crypto/options/volatility/surface",
+          "description": "Get the IV of each unexpired option of an underlying, ordered by strike and expiry (symbol required)",
+          "required": [
+            "symbol"
+          ],
+          "optional": [],
+          "premium": false
+        },
+        {
+          "name": "volatility_term_structure",
+          "method": "GET",
+          "route": "/api/crypto/options/volatility/term-structure",
+          "description": "Get the average near-the-money IV of each unexpired expiry (symbol required)",
+          "required": [
+            "symbol"
+          ],
+          "optional": [],
+          "premium": false
+        },
+        {
+          "name": "volatility_latest",
+          "method": "GET",
+          "route": "/api/crypto/options/volatility/latest",
+          "description": "Get the latest volatility indexes of each underlying",
+          "required": [],
+          "optional": [],
+          "premium": false
+        },
+        {
+          "name": "volatility_today",
+          "method": "GET",
+          "route": "/api/crypto/options/volatility/today",
+          "description": "Get the volatility indexes calculated in the last 24 hours, latest first",
+          "required": [],
+          "optional": [],
+          "premium": false
+        },
+        {
+          "name": "volatility_metrics",
+          "method": "GET",
+          "route": "/api/crypto/options/volatility/metrics",
+          "description": "Get volatility index history between start and end (symbol, start, end optional)",
+          "required": [],
+          "optional": [
+            "symbol",
+            "start",
+            "end"
+          ],
+          "premium": false
+        }
+      ]
+    },
+    {
+      "tool_id": "uw_account_option_volumes",
+      "premium": false,
+      "write": false,
+      "commands": [
+        {
+          "name": "by_date",
+          "method": "GET",
+          "route": "/api/account-option-volumes",
+          "description": "Get the account-type volume split of every ticker with option volume on one date (date, order, order_direction, limit, page optional)",
+          "required": [],
+          "optional": [
+            "date",
+            "order",
+            "order_direction",
+            "limit",
+            "page"
+          ],
+          "premium": false
+        },
+        {
+          "name": "ticker",
+          "method": "GET",
+          "route": "/api/account-option-volumes/{ticker}",
+          "description": "Get the daily account-type volume split of a ticker, newest first, with day-over-day changes (ticker required; start_date, end_date, limit optional)",
+          "required": [
+            "ticker"
+          ],
+          "optional": [
+            "start_date",
+            "end_date",
+            "limit"
+          ],
+          "premium": false
+        },
+        {
+          "name": "breakdown",
+          "method": "GET",
+          "route": "/api/account-option-volumes/{ticker}/breakdown",
+          "description": "Get a ticker's rows on one date split by account type, calls/puts, exchange and option root (ticker required; date optional)",
+          "required": [
+            "ticker"
+          ],
+          "optional": [
+            "date"
+          ],
+          "premium": false
+        }
+      ]
+    },
+    {
+      "tool_id": "uw_flex_options",
+      "premium": false,
+      "write": false,
+      "commands": [
+        {
+          "name": "contracts",
+          "method": "GET",
+          "route": "/api/flex-options",
+          "description": "Get the FLEX option contracts of a date with open interest and mark, sorted by open interest by default (all params optional)",
+          "required": [],
+          "optional": [
+            "date",
+            "ticker_symbol",
+            "min_dte",
+            "max_dte",
+            "option_type",
+            "min_strike",
+            "max_strike",
+            "min_open_interest",
+            "max_open_interest",
+            "settlements",
+            "exercise_styles",
+            "deliveries",
+            "oi_changes_only",
+            "order",
+            "order_direction",
+            "limit"
+          ],
+          "premium": false
+        },
+        {
+          "name": "market",
+          "method": "GET",
+          "route": "/api/flex-options/market",
+          "description": "Get the market-wide FLEX open interest per day over the last two years next to listed-option OI, plus every ticker with FLEX OI on the date (date optional)",
+          "required": [],
+          "optional": [
+            "date"
+          ],
+          "premium": false
+        },
+        {
+          "name": "ticker",
+          "method": "GET",
+          "route": "/api/flex-options/{ticker}",
+          "description": "Get the daily FLEX open interest and contract count of a ticker over the last two years (ticker required)",
+          "required": [
+            "ticker"
+          ],
+          "optional": [],
+          "premium": false
+        },
+        {
+          "name": "chain",
+          "method": "GET",
+          "route": "/api/flex-options/chain/{chain}",
+          "description": "Get the daily open interest and mark of one FLEX contract over the last two years (chain required)",
+          "required": [
+            "chain"
+          ],
+          "optional": [],
+          "premium": false
+        }
+      ]
+    },
+    {
+      "tool_id": "uw_sec_filings",
+      "premium": false,
+      "write": false,
+      "commands": [
+        {
+          "name": "filings",
+          "method": "GET",
+          "route": "/api/sec-filings",
+          "description": "Get SEC filings sorted by filing_date descending (ticker, form, start_date, end_date, limit, cursor optional)",
+          "required": [],
+          "optional": [
+            "ticker",
+            "form",
+            "start_date",
+            "end_date",
+            "limit",
+            "cursor"
+          ],
+          "premium": false
+        }
+      ]
+    },
+    {
+      "tool_id": "uw_politics",
+      "premium": true,
+      "write": false,
+      "commands": [
+        {
+          "name": "fec_companies",
+          "method": "GET",
+          "route": "/api/politics/fec/companies",
+          "description": "List public companies with tracked political activity — PAC counts and totals, employee-tier estimates, party split, lobbying spend (cycle, min_total, page, limit optional)",
+          "required": [],
+          "optional": [
+            "cycle",
+            "min_total",
+            "page",
+            "limit"
+          ],
+          "premium": false
+        },
+        {
+          "name": "fec_candidates",
+          "method": "GET",
+          "route": "/api/politics/fec/candidates",
+          "description": "Rank federal candidates by company-linked money received in a cycle (cycle, office, state, party, page, limit optional)",
+          "required": [],
+          "optional": [
+            "cycle",
+            "office",
+            "state",
+            "party",
+            "page",
+            "limit"
+          ],
+          "premium": false
+        },
+        {
+          "name": "fec_contributions",
+          "method": "GET",
+          "route": "/api/politics/fec/contributions",
+          "description": "Company-politics contribution feed. aggregated='true' (default) gives company x candidate x cycle x tier rows; aggregated='false' gives individual contributions paged by cursor (ticker, candidate_id, politician_id, party, cycle, tier and more optional)",
+          "required": [],
+          "optional": [
+            "aggregated",
+            "ticker",
+            "candidate_id",
+            "politician_id",
+            "party",
+            "cycle",
+            "tier",
+            "min_amount",
+            "min_date",
+            "max_date",
+            "include_totals",
+            "cursor",
+            "page",
+            "limit"
+          ],
+          "premium": false
+        },
+        {
+          "name": "fec_company_lobbying",
+          "method": "GET",
+          "route": "/api/politics/fec/company/{ticker}/lobbying",
+          "description": "Get lobbying spend per quarter for a company from Senate LDA filings with top issue codes (ticker required; include_filings, page, limit optional)",
+          "required": [
+            "ticker"
+          ],
+          "optional": [
+            "include_filings",
+            "page",
+            "limit"
+          ],
+          "premium": false
+        },
+        {
+          "name": "fec_company_people",
+          "method": "GET",
+          "route": "/api/politics/fec/company/{ticker}/people",
+          "description": "Get the people around a company — candidates funded by its PAC and employees, politicians who traded the stock, and insiders (ticker required; cycle optional)",
+          "required": [
+            "ticker"
+          ],
+          "optional": [
+            "cycle"
+          ],
+          "premium": false
+        },
+        {
+          "name": "politician_trades",
+          "method": "GET",
+          "route": "/api/politics/politician/trades",
+          "description": "Get trades reported by members of congress with the politician linked where known (date, ticker, politician_id, order_by and more optional)",
+          "required": [],
+          "optional": [
+            "politician_id",
+            "ticker",
+            "date",
+            "filter_late_reports",
+            "disclosure_newer_than",
+            "disclosure_older_than",
+            "transaction_newer_than",
+            "transaction_older_than",
+            "order_by",
+            "order_direction",
+            "limit",
+            "page"
+          ],
+          "premium": false
+        }
+      ]
+    },
+    {
+      "tool_id": "uw_portfolio",
+      "premium": false,
+      "write": false,
+      "commands": [
+        {
+          "name": "accounts",
+          "method": "GET",
+          "route": "/api/portfolio/accounts",
+          "description": "List the user's Trading Journal accounts with broker, sync status and latest total value",
+          "required": [],
+          "optional": [],
+          "premium": false
+        },
+        {
+          "name": "holdings",
+          "method": "GET",
+          "route": "/api/portfolio/holdings",
+          "description": "Get open stock, option, crypto and bond positions sorted by absolute exposure, with summary, top sectors/underlyings and options risk totals (account, limit optional)",
+          "required": [],
+          "optional": [
+            "account",
+            "limit"
+          ],
+          "premium": false
+        },
+        {
+          "name": "performance",
+          "method": "GET",
+          "route": "/api/portfolio/performance",
+          "description": "Get time-weighted returns, P&L, monthly returns and risk metrics such as Sharpe ratio and drawdown (account, range optional)",
+          "required": [],
+          "optional": [
+            "account",
+            "range"
+          ],
+          "premium": false
+        },
+        {
+          "name": "trades",
+          "method": "GET",
+          "route": "/api/portfolio/trades",
+          "description": "Get closed stock and option trades with totals such as win rate, profit factor and expectancy (account, from, to, ticker, kind, sort, limit optional)",
+          "required": [],
+          "optional": [
+            "account",
+            "from",
+            "to",
+            "ticker",
+            "kind",
+            "sort",
+            "limit"
+          ],
+          "premium": false
+        },
+        {
+          "name": "edge",
+          "method": "GET",
+          "route": "/api/portfolio/edge",
+          "description": "Get closed-trade results broken down by calls/puts/stocks, long/short, ticker, strategy, holding period, entry conditions and hour opened (account, from, to, ticker optional)",
+          "required": [],
+          "optional": [
+            "account",
+            "from",
+            "to",
+            "ticker"
+          ],
+          "premium": false
+        },
+        {
+          "name": "ticker",
+          "method": "GET",
+          "route": "/api/portfolio/ticker/{ticker}",
+          "description": "Get open positions, closed-trade results and recent trades in one ticker and its options, with next earnings and dividend dates (ticker required; from, to, limit optional)",
+          "required": [
+            "ticker"
+          ],
+          "optional": [
+            "from",
+            "to",
+            "limit"
+          ],
+          "premium": false
+        },
+        {
+          "name": "catalysts",
+          "method": "GET",
+          "route": "/api/portfolio/catalysts",
+          "description": "Get earnings reports and ex-dividend dates in the next 30 days for the user's holdings (account optional)",
+          "required": [],
+          "optional": [
+            "account"
+          ],
+          "premium": false
+        },
+        {
+          "name": "rank",
+          "method": "GET",
+          "route": "/api/portfolio/rank",
+          "description": "Get how the user's return and Sharpe ratio rank against other broker-verified traders over 3 months, YTD and 1 year",
+          "required": [],
+          "optional": [],
+          "premium": false
+        }
+      ]
+    },
+    {
+      "tool_id": "uw_watchlists",
+      "premium": false,
+      "write": false,
+      "commands": [
+        {
+          "name": "stocks",
+          "method": "GET",
+          "route": "/api/watchlists/stocks",
+          "description": "List the user's stock watchlists, newest first, with the tickers on each",
+          "required": [],
+          "optional": [],
+          "premium": false
+        },
+        {
+          "name": "options",
+          "method": "GET",
+          "route": "/api/watchlists/options",
+          "description": "List the user's option watchlists, newest first, with the option symbols on each",
+          "required": [],
+          "optional": [],
+          "premium": false
+        }
+      ]
+    },
+    {
+      "tool_id": "uw_watchlists_manage",
+      "premium": false,
+      "write": true,
+      "commands": [
+        {
+          "name": "create_stock_watchlist",
+          "method": "POST",
+          "route": "/api/watchlists/stocks",
+          "description": "Create a stock watchlist (name, tickers required; color optional). Unknown tickers are left out; fails when none remain",
+          "required": [
+            "name",
+            "tickers"
+          ],
+          "optional": [
+            "color"
+          ],
+          "premium": false
+        },
+        {
+          "name": "create_option_watchlist",
+          "method": "POST",
+          "route": "/api/watchlists/options",
+          "description": "Create an option watchlist (name, chains required; color optional). Each option symbol must be unexpired and have data for the last trading day",
+          "required": [
+            "name",
+            "chains"
+          ],
+          "optional": [
+            "color"
+          ],
+          "premium": false
+        },
+        {
+          "name": "add_tickers",
+          "method": "POST",
+          "route": "/api/watchlists/stocks/{id}/add-tickers",
+          "description": "Add tickers to a stock watchlist, keeping the ones already on it (id, tickers required)",
+          "required": [
+            "id",
+            "tickers"
+          ],
+          "optional": [],
+          "premium": false
+        },
+        {
+          "name": "remove_tickers",
+          "method": "POST",
+          "route": "/api/watchlists/stocks/{id}/remove-tickers",
+          "description": "Remove tickers from a stock watchlist, keeping all others (id, tickers required)",
+          "required": [
+            "id",
+            "tickers"
+          ],
+          "optional": [],
+          "premium": false
+        }
+      ]
+    },
+    {
+      "tool_id": "uw_alerts_manage",
+      "premium": false,
+      "write": true,
+      "commands": [
+        {
+          "name": "create",
+          "method": "POST",
+          "route": "/api/alerts/configuration",
+          "description": "Create a new alert configuration (name, noti_type and exactly one of config or input required; status optional)",
+          "required": [
+            "name",
+            "noti_type"
+          ],
+          "optional": [
+            "config",
+            "input",
+            "status"
+          ],
           "premium": false
         }
       ]
@@ -2943,7 +4357,9 @@
       "required": [
         "ticker"
       ],
-      "optional": [],
+      "optional": [
+        "period"
+      ],
       "premium": false
     },
     {
