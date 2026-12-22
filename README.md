@@ -1,5 +1,7 @@
 # Unusual Whales MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-unusual-whales-unusual-whales-official-mcp-9892eef2/badge.svg)](https://www.tensorblock.co/mcp/servers/github-unusual-whales-unusual-whales-official-mcp-9892eef2)
+
 > **Inspired by [erikmaday/unusual-whales-mcp](https://github.com/erikmaday/unusual-whales-mcp)** - the original community MCP server for Unusual Whales by Erik Maday.
 
 [![npm](https://img.shields.io/npm/v/@unusualwhales/mcp)](https://www.npmjs.com/package/@unusualwhales/mcp)
