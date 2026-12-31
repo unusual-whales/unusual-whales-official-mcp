@@ -274,3 +274,44 @@ describe("Write tools", () => {
     )
   })
 })
+
+import { Client } from "@modelcontextprotocol/sdk/client/index.js"
+import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js"
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
+
+describe("Issue #20: McpServer tools/list registration & command transmission", () => {
+  it("preserves command and parameters through McpServer.registerTool for single- and multi-command catalogs", async () => {
+    const mcp = new McpServer({ name: "uw-test", version: "1.0.0" })
+    for (const tool of allTools) {
+      mcp.registerTool(
+        tool.name,
+        { description: tool.description, inputSchema: tool.zodInputSchema },
+        async (args: Record<string, unknown>) => {
+          const out = await tool.handler(args)
+          const text = typeof out === "string" ? out : out.text
+          return { content: [{ type: "text" as const, text }] }
+        },
+      )
+    }
+
+    const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair()
+    const client = new Client({ name: "test-client", version: "1.0.0" })
+    await Promise.all([mcp.connect(serverTransport), client.connect(clientTransport)])
+
+    const listed = await client.listTools()
+    expect(listed.tools.length).toBe(allTools.length)
+    for (const t of listed.tools) {
+      expect(t.inputSchema.type).toBe("object")
+      expect(Object.keys(t.inputSchema.properties ?? {}).length).toBeGreaterThan(0)
+    }
+
+    mockRequest.mockResolvedValueOnce({ payload: [{ title: "Headline 1" }] })
+    const newsRes = await client.callTool({ name: "uw_news", arguments: { command: "headlines" } })
+    const newsText = ((newsRes.content as Array<{ text: string }>)[0]?.text) ?? ""
+    expect(newsText).not.toContain("Invalid discriminator")
+    expect(newsText).toContain("Headline 1")
+
+    await client.close()
+    await mcp.close()
+  })
+})

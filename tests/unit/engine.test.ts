@@ -60,9 +60,19 @@ describe("compileCatalog", () => {
     expect(compiled.description).toBe("A test tool with multiple commands")
   })
 
-  it("generates a valid inputSchema", () => {
+  it("generates a valid root object inputSchema without top-level oneOf (Issue #20)", () => {
     expect(compiled.inputSchema).toBeDefined()
-    expect(compiled.inputSchema.type || compiled.inputSchema).toBeDefined()
+    expect(compiled.inputSchema.type).toBe("object")
+    expect(compiled.inputSchema.properties).toHaveProperty("command")
+    expect(compiled.inputSchema.required).toContain("command")
+    expect(compiled.inputSchema).not.toHaveProperty("oneOf")
+  })
+
+  it("exposes a ZodObject shape for McpServer.registerTool (Issue #20)", () => {
+    expect(compiled.zodInputSchema.shape).toBeDefined()
+    expect(compiled.zodInputSchema.shape.command).toBeDefined()
+    expect(compiled.zodInputSchema.safeParse({ command: "get_info", id: "abc" }).success).toBe(true)
+    expect(compiled.zodInputSchema.safeParse({ command: "list_all" }).success).toBe(true)
   })
 
   it("has a zodInputSchema for MCP registration", () => {

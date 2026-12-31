@@ -27,6 +27,16 @@ jobs:
       # catalog it was generated from.
       - run: npm run docs:check
 
+      - name: Run MCP wire protocol conformance
+        uses: vovanmix-oss/vitest-mcp-conformance@v0.1.1
+        with:
+          stdio: "node dist/main.js"
+
+      - name: Check MCP tool schemas and token budget
+        run: |
+          node -e 'import("./dist/catalog/index.js").then(m => import("node:fs").then(fs => fs.writeFileSync("/tmp/mcp-tools.json", JSON.stringify(m.allTools.map(t => ({ name: t.name, description: t.description, inputSchema: t.inputSchema }))))))'
+          npx --yes mcp-schema-budget@0.1.2 check /tmp/mcp-tools.json --dialects mcp-2026-core --max-total 55000
+
   api-sync:
     # Advisory: the upstream API can add endpoints at any time, and that should
     # surface as a warning rather than a red build on unrelated PRs.

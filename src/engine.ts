@@ -146,6 +146,90 @@ function gatewayToOutput(result: GatewayResult): ToolOutput {
   }
 }
 
+/**
+ * Build a flat root `z.object` registration schema across all commands in a
+ * catalog so `McpServer.registerTool()` receives a real `ZodObject` shape and
+ * clients receive a root `type: "object"` JSON Schema instead of an empty shape
+ * or root-level `oneOf`. Per-command strict discrimination remains enforced by
+ * `union.safeParse(args)` inside the tool handler.
+ */
+function buildCatalogRegistrationSchema(commands: CommandSpec[]): z.ZodObject<any> {
+  const commandNames = commands.map((c) => c.name) as [string, ...string[]]
+  const commandSchema =
+    commandNames.length === 1
+      ? z.literal(commandNames[0]).describe(`Command name ("${commandNames[0]}")`)
+      : z.enum(commandNames).describe(`Command to execute: ${commandNames.join(", ")}`)
+
+  const fieldEntries = new Map<
+    string,
+    { schemas: z.ZodType[]; count: number; allRequired: boolean; description?: string }
+  >()
+
+  for (const cmd of commands) {
+    const rawShape = cmd.params.shape as Record<string, z.ZodType>
+    for (const [key, fieldSchema] of Object.entries(rawShape)) {
+      const acceptsUndefined = fieldSchema.safeParse(undefined).success
+      const desc = fieldSchema.description
+      const existing = fieldEntries.get(key)
+      if (!existing) {
+        fieldEntries.set(key, {
+          schemas: [fieldSchema],
+          count: 1,
+          allRequired: !acceptsUndefined,
+          description: desc,
+        })
+      } else {
+        if (!existing.schemas.includes(fieldSchema)) {
+          existing.schemas.push(fieldSchema)
+        }
+        existing.count += 1
+        if (acceptsUndefined) {
+          existing.allRequired = false
+        }
+        if (!existing.description && desc) {
+          existing.description = desc
+        }
+      }
+    }
+  }
+
+  const mergedShape: Record<string, z.ZodType> = {
+    command: commandSchema,
+  }
+
+  for (const [key, info] of fieldEntries.entries()) {
+    const unwrapOptional = (s: z.ZodType): z.ZodType =>
+      typeof (s as any).unwrap === "function" && s.safeParse(undefined).success
+        ? (s as any).unwrap()
+        : s
+
+    let combined: z.ZodType
+    if (info.schemas.length === 1) {
+      combined = unwrapOptional(info.schemas[0])
+    } else {
+      const unwrapped = info.schemas.map(unwrapOptional)
+      const uniqueJson = new Map<string, z.ZodType>()
+      for (const candidate of unwrapped) {
+        const sig = JSON.stringify(zodToJsonSchema(candidate))
+        if (!uniqueJson.has(sig)) uniqueJson.set(sig, candidate)
+      }
+      const distinct = [...uniqueJson.values()]
+      combined =
+        distinct.length === 1
+          ? distinct[0]
+          : z.union(distinct as [z.ZodType, z.ZodType, ...z.ZodType[]])
+    }
+
+    const desc = info.description ?? `Parameter ${key}`
+    combined = combined.describe(desc)
+
+    const isRequiredEverywhere = info.count === commands.length && info.allRequired
+    mergedShape[key] = isRequiredEverywhere ? combined : combined.optional().describe(desc)
+  }
+
+  return z.object(mergedShape)
+}
+
 // ---------------------------------------------------------------------------
 // Compile a ToolCatalog → CompiledTool
 // ---------------------------------------------------------------------------
@@ -194,11 +278,13 @@ export function compileCatalog(catalog: ToolCatalog): CompiledTool {
     }
   }
 
+  const registrationSchema = buildCatalogRegistrationSchema(catalog.commands)
+
   const compiled: CompiledTool = {
     name: catalog.id,
     description: catalog.summary,
-    inputSchema: zodToJsonSchema(union),
-    zodInputSchema: union,
+    inputSchema: zodToJsonSchema(registrationSchema),
+    zodInputSchema: registrationSchema,
     annotations: { ...(catalog.hints || (catalog.write ? WRITE_HINTS : { readOnlyHint: true, idempotentHint: true, openWorldHint: true })) } as Record<string, boolean>,
     handler,
     premium: catalog.premium,
